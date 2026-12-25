@@ -1,0 +1,85 @@
+Collecting transformers==5.27.1
+  Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 17.5 MB/s  0:00:01
+Saved /tmp/b02probe/transformers-5.27.1-py3-none-any.whl
+Successfully downloaded transformers
+total 14M
+-rw-r--r-- 1 root root 8.4K Dec 24 11:34 analyze_headers.out
+-rw-r--r-- 1 root root 3.0K Dec 24 11:34 analyze_headers.py
+-rw-r--r-- 1 root root  18K Dec 24 11:34 analyze_index.out
+-rw-r--r-- 1 root root 4.1K Dec 24 11:34 analyze_index.py
+-rw-r--r-- 1 root root  14M Dec 24 11:35 transformers-5.27.1-py3-none-any.whl
+=== qwen entries in 5.27.1 wheel ===
+     1854  2026-12-11 15:34   transformers/models/colqwen2/__init__.py
+     1787  2026-12-11 15:34   transformers/models/colqwen2/configuration_colqwen2.py
+     8917  2026-12-11 15:34   transformers/models/colqwen2/modeling_colqwen2.py
+    13570  2026-12-11 15:34   transformers/models/colqwen2/modular_colqwen2.py
+    13678  2026-12-11 15:34   transformers/models/colqwen2/processing_colqwen2.py
+     1867  2026-12-11 15:34   transformers/models/qwen2/__init__.py
+     3381  2026-12-11 15:34   transformers/models/qwen2/configuration_qwen2.py
+    20931  2026-12-11 15:34   transformers/models/qwen2/modeling_qwen2.py
+     7593  2026-12-11 15:34   transformers/models/qwen2/modular_qwen2.py
+     3323  2026-12-11 15:34   transformers/models/qwen2/tokenization_qwen2.py
+     1893  2026-12-11 15:34   transformers/models/qwen2_5_omni/__init__.py
+    23875  2026-12-11 15:34   transformers/models/qwen2_5_omni/configuration_qwen2_5_omni.py
+   179673  2026-12-11 15:34   transformers/models/qwen2_5_omni/modeling_qwen2_5_omni.py
+   167828  2026-12-11 15:34   transformers/models/qwen2_5_omni/modular_qwen2_5_omni.py
+    22095  2026-12-11 15:34   transformers/models/qwen2_5_omni/processing_qwen2_5_omni.py
+     1885  2026-12-11 15:34   transformers/models/qwen2_5_vl/__init__.py
+     9093  2026-12-11 15:34   transformers/models/qwen2_5_vl/configuration_qwen2_5_vl.py
+    65852  2026-12-11 15:34   transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py
+    30657  2026-12-11 15:34   transformers/models/qwen2_5_vl/modular_qwen2_5_vl.py
+     8163  2026-12-11 15:34   transformers/models/qwen2_5_vl/processing_qwen2_5_vl.py
+     1866  2026-12-11 15:34   transformers/models/qwen2_audio/__init__.py
+     4050  2026-12-11 15:34   transformers/models/qwen2_audio/configuration_qwen2_audio.py
+    39265  2026-12-11 15:34   transformers/models/qwen2_audio/modeling_qwen2_audio.py
+     7765  2026-12-11 15:34   transformers/models/qwen2_audio/processing_qwen2_audio.py
+     1818  2026-12-11 15:34   transformers/models/qwen2_moe/__init__.py
+     4653  2026-12-11 15:34   transformers/models/qwen2_moe/configuration_qwen2_moe.py
+    30886  2026-12-11 15:34   transformers/models/qwen2_moe/modeling_qwen2_moe.py
+    10913  2026-12-11 15:34   transformers/models/qwen2_moe/modular_qwen2_moe.py
+     1993  2026-12-11 15:34   transformers/models/qwen2_vl/__init__.py
+     7365  2026-12-11 15:34   transformers/models/qwen2_vl/configuration_qwen2_vl.py
+    10717  2026-12-11 15:34   transformers/models/qwen2_vl/image_processing_pil_qwen2_vl.py
+    11907  2026-12-11 15:34   transformers/models/qwen2_vl/image_processing_qwen2_vl.py
+    61732  2026-12-11 15:34   transformers/models/qwen2_vl/modeling_qwen2_vl.py
+     6306  2026-12-11 15:34   transformers/models/qwen2_vl/processing_qwen2_vl.py
+    18690  2026-12-11 15:34   transformers/models/qwen2_vl/video_processing_qwen2_vl.py
+     1829  2026-12-11 15:34   transformers/models/qwen3/__init__.py
+     3570  2026-12-11 15:34   transformers/models/qwen3/configuration_qwen3.py
+    21941  2026-12-11 15:34   transformers/models/qwen3/modeling_qwen3.py
+     5442  2026-12-11 15:34   transformers/models/qwen3/modular_qwen3.py
+     1852  2026-12-11 15:34   transformers/models/qwen3_5/__init__.py
+     7784  2026-12-11 15:34   transformers/models/qwen3_5/configuration_qwen3_5.py
+    91851  2026-12-11 15:34   transformers/models/qwen3_5/modeling_qwen3_5.py
+    29199  2026-12-11 15:34   transformers/models/qwen3_5/modular_qwen3_5.py
+     3127  2026-12-11 15:34   transformers/models/qwen3_5/tokenization_qwen3_5.py
+     1824  2026-12-11 15:34   transformers/models/qwen3_5_moe/__init__.py
+     8291  2026-12-11 15:34   transformers/models/qwen3_5_moe/configuration_qwen3_5_moe.py
+   101496  2026-12-11 15:34   transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py
+    18234  2026-12-11 15:34   transformers/models/qwen3_5_moe/modular_qwen3_5_moe.py
+     1906  2026-12-11 15:34   transformers/models/qwen3_asr/__init__.py
+     5367  2026-12-11 15:34   transformers/models/qwen3_asr/configuration_qwen3_asr.py
+    10677  2026-12-11 15:34   transformers/models/qwen3_asr/feature_extraction_qwen3_asr.py
+    29275  2026-12-11 15:34   transformers/models/qwen3_asr/modeling_qwen3_asr.py
+    12476  2026-12-11 15:34   transformers/models/qwen3_asr/modular_qwen3_asr.py
+    30982  2026-12-11 15:34   transformers/models/qwen3_asr/processing_qwen3_asr.py
+     1818  2026-12-11 15:34   transformers/models/qwen3_moe/__init__.py
+     4198  2026-12-11 15:34   transformers/models/qwen3_moe/configuration_qwen3_moe.py
+    30363  2026-12-11 15:34   transformers/models/qwen3_moe/modeling_qwen3_moe.py
+     6562  2026-12-11 15:34   transformers/models/qwen3_moe/modular_qwen3_moe.py
+     1821  2026-12-11 15:34   transformers/models/qwen3_next/__init__.py
+     5611  2026-12-11 15:34   transformers/models/qwen3_next/configuration_qwen3_next.py
+=== qwen4_moe / qwen4_exp search ===
+     1806  2026-12-11 15:34   transformers/models/qwen4/__init__.py
+    11004  2026-12-11 15:34   transformers/models/qwen4/configuration_qwen4.py
+   102154  2026-12-11 15:34   transformers/models/qwen4/modeling_qwen4.py
+    15607  2026-12-11 15:34   transformers/models/qwen4/modular_qwen4.py
+     1818  2026-12-11 15:34   transformers/models/qwen4_exp/__init__.py
+    15973  2026-12-11 15:34   transformers/models/qwen4_exp/configuration_qwen4_exp.py
+   129282  2026-12-11 15:34   transformers/models/qwen4_exp/modeling_qwen4_exp.py
+    53975  2026-12-11 15:34   transformers/models/qwen4_exp/modular_qwen4_exp.py
+     1818  2026-12-11 15:34   transformers/models/qwen4_moe/__init__.py
+    16872  2026-12-11 15:34   transformers/models/qwen4_moe/configuration_qwen4_moe.py
+   128141  2026-12-11 15:34   transformers/models/qwen4_moe/modeling_qwen4_moe.py
+     7821  2026-12-11 15:34   transformers/models/qwen4_moe/modular_qwen4_moe.py

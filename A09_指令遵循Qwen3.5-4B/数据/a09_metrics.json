@@ -1,0 +1,347 @@
+{
+ "tag": "results_a09",
+ "model": "/root/work/models/Qwen3.5-4B",
+ "dry": false,
+ "stage": "bench",
+ "lora_r": 16,
+ "lora_alpha": 32,
+ "seed": 42,
+ "seqlen": 512,
+ "n_sft": 1200,
+ "n_dpo": 800,
+ "n_bench": 100,
+ "bench": {
+  "base": {
+   "tag": "base",
+   "n": 100,
+   "overall": 0.87,
+   "by_type": {
+    "exclude_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "include_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "json_format": {
+     "compliant": 9,
+     "n": 10,
+     "rate": 0.9
+    },
+    "lang_zh": {
+     "compliant": 5,
+     "n": 10,
+     "rate": 0.5
+    },
+    "max_chars": {
+     "compliant": 8,
+     "n": 10,
+     "rate": 0.8
+    },
+    "min_chars": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "n_paragraphs": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "no_punct": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "numbered_list": {
+     "compliant": 5,
+     "n": 10,
+     "rate": 0.5
+    },
+    "startswith": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    }
+   },
+   "by_family": {
+    "qa": {
+     "compliant": 10,
+     "n": 15,
+     "rate": 0.6667
+    },
+    "rewrite": {
+     "compliant": 15,
+     "n": 16,
+     "rate": 0.9375
+    },
+    "summar": {
+     "compliant": 14,
+     "n": 19,
+     "rate": 0.7368
+    },
+    "trans": {
+     "compliant": 22,
+     "n": 23,
+     "rate": 0.9565
+    },
+    "write": {
+     "compliant": 26,
+     "n": 27,
+     "rate": 0.963
+    }
+   },
+   "visible": {
+    "compliant": 47,
+    "n": 60,
+    "rate": 0.7833
+   },
+   "heldout": {
+    "compliant": 40,
+    "n": 40,
+    "rate": 1.0
+   },
+   "mean_out_tokens": 60.1,
+   "bench_s": 649.0
+  },
+  "sft": {
+   "tag": "sft",
+   "n": 100,
+   "overall": 0.5,
+   "by_type": {
+    "exclude_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "include_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "json_format": {
+     "compliant": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "lang_zh": {
+     "compliant": 1,
+     "n": 10,
+     "rate": 0.1
+    },
+    "max_chars": {
+     "compliant": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "min_chars": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "n_paragraphs": {
+     "compliant": 2,
+     "n": 10,
+     "rate": 0.2
+    },
+    "no_punct": {
+     "compliant": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "numbered_list": {
+     "compliant": 7,
+     "n": 10,
+     "rate": 0.7
+    },
+    "startswith": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    }
+   },
+   "by_family": {
+    "qa": {
+     "compliant": 2,
+     "n": 15,
+     "rate": 0.1333
+    },
+    "rewrite": {
+     "compliant": 7,
+     "n": 16,
+     "rate": 0.4375
+    },
+    "summar": {
+     "compliant": 11,
+     "n": 19,
+     "rate": 0.5789
+    },
+    "trans": {
+     "compliant": 13,
+     "n": 23,
+     "rate": 0.5652
+    },
+    "write": {
+     "compliant": 17,
+     "n": 27,
+     "rate": 0.6296
+    }
+   },
+   "visible": {
+    "compliant": 28,
+    "n": 60,
+    "rate": 0.4667
+   },
+   "heldout": {
+    "compliant": 22,
+    "n": 40,
+    "rate": 0.55
+   },
+   "mean_out_tokens": 245.2,
+   "bench_s": 1686.1
+  },
+  "full": {
+   "tag": "full",
+   "n": 100,
+   "overall": 0.59,
+   "by_type": {
+    "exclude_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "include_kw": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "json_format": {
+     "compliant": 9,
+     "n": 10,
+     "rate": 0.9
+    },
+    "lang_zh": {
+     "compliant": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "max_chars": {
+     "compliant": 2,
+     "n": 10,
+     "rate": 0.2
+    },
+    "min_chars": {
+     "compliant": 9,
+     "n": 10,
+     "rate": 0.9
+    },
+    "n_paragraphs": {
+     "compliant": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "no_punct": {
+     "compliant": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "numbered_list": {
+     "compliant": 3,
+     "n": 10,
+     "rate": 0.3
+    },
+    "startswith": {
+     "compliant": 6,
+     "n": 10,
+     "rate": 0.6
+    }
+   },
+   "by_family": {
+    "qa": {
+     "compliant": 7,
+     "n": 15,
+     "rate": 0.4667
+    },
+    "rewrite": {
+     "compliant": 13,
+     "n": 16,
+     "rate": 0.8125
+    },
+    "summar": {
+     "compliant": 10,
+     "n": 19,
+     "rate": 0.5263
+    },
+    "trans": {
+     "compliant": 16,
+     "n": 23,
+     "rate": 0.6957
+    },
+    "write": {
+     "compliant": 13,
+     "n": 27,
+     "rate": 0.4815
+    }
+   },
+   "visible": {
+    "compliant": 44,
+    "n": 60,
+    "rate": 0.7333
+   },
+   "heldout": {
+    "compliant": 15,
+    "n": 40,
+    "rate": 0.375
+   },
+   "mean_out_tokens": 109.5,
+   "bench_s": 1453.5
+  }
+ },
+ "generalization_gap": {
+  "sft": {
+   "visible_gain": -0.3166,
+   "heldout_gain": -0.44999999999999996,
+   "gap": 0.1334
+  },
+  "full": {
+   "visible_gain": -0.050000000000000044,
+   "heldout_gain": -0.625,
+   "gap": 0.575
+  }
+ },
+ "train_s": 1480.7,
+ "peak_alloc_GB": 11.28,
+ "device": "npu:0",
+ "torch": "2.5.1",
+ "sft_history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.9806,
+   "val_loss": 0.2467,
+   "epoch_s": 874.2,
+   "tok_s": 20.6,
+   "gstep": 67
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.1471,
+   "val_loss": 0.1823,
+   "epoch_s": 837.8,
+   "tok_s": 21.5,
+   "gstep": 134
+  }
+ ],
+ "dpo_history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.0,
+   "reward_acc": 1.0,
+   "reward_margin": 209.306,
+   "epoch_s": 1428.0,
+   "gstep": 100
+  }
+ ]
+}

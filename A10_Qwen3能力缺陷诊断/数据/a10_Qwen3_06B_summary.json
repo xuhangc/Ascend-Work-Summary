@@ -1,0 +1,56 @@
+{
+ "Qwen3-0.6B|off|Equation": {
+  "n": 20,
+  "correct": 3,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 17,
+  "wrong_answer": 0,
+  "acc": 0.15
+ },
+ "Qwen3-0.6B|off|Roman": {
+  "n": 20,
+  "correct": 3,
+  "loop": 3,
+  "truncated": 0,
+  "format_violation": 5,
+  "wrong_answer": 9,
+  "acc": 0.15
+ },
+ "Qwen3-0.6B|off|Gravity": {
+  "n": 20,
+  "correct": 10,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 10,
+  "wrong_answer": 0,
+  "acc": 0.5
+ },
+ "Qwen3-0.6B|on|Equation": {
+  "n": 20,
+  "correct": 20,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 0,
+  "acc": 1.0
+ },
+ "Qwen3-0.6B|on|Roman": {
+  "n": 20,
+  "correct": 9,
+  "loop": 0,
+  "truncated": 3,
+  "format_violation": 1,
+  "wrong_answer": 7,
+  "acc": 0.45
+ },
+ "Qwen3-0.6B|on|Gravity": {
+  "n": 20,
+  "correct": 19,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 1,
+  "acc": 0.95
+ }
+}

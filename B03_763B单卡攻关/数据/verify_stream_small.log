@@ -1,0 +1,6 @@
+=== stream-mode integration test on npu:0 ===
+streamed int8: 142, resident: 99
+model built (stream mode)
+prefill max|diff|=3.1069e-03 (rel=2.06e-02)
+decode  max|diff|=6.6595e-04
+RESULT: PASS

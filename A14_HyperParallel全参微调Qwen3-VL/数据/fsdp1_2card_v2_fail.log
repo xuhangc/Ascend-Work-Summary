@@ -1,0 +1,72 @@
+W1222 05:19:43.308000 281473650995232 torch/distributed/run.py:779] 
+W1222 05:19:43.308000 281473650995232 torch/distributed/run.py:779] *****************************************
+W1222 05:19:43.308000 281473650995232 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:19:43.308000 281473650995232 torch/distributed/run.py:779] *****************************************
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.17it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.15it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.56it/s]
+[fsdp1_2card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=6.1, tf=4.57.6
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/work/a14_train_vl.py", line 349, in <module>
+[rank0]:     main()
+[rank0]:   File "/root/work/a14_train_vl.py", line 153, in main
+[rank0]:     model = FSDP(model, auto_wrap_policy=_vl_auto_wrap,
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 483, in __init__
+[rank0]:     _auto_wrap(
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_wrap_utils.py", line 102, in _auto_wrap
+[rank0]:     _recursive_wrap(**recursive_wrap_kwargs, **root_kwargs)  # type: ignore[arg-type]
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 538, in _recursive_wrap
+[rank0]:     if auto_wrap_policy(module=module, recurse=True, nonwrapped_numel=nonwrapped_numel):
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 343, in _or_policy
+[rank0]:     return any(
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 344, in <genexpr>
+[rank0]:     policy(module=module, recurse=recurse, nonwrapped_numel=nonwrapped_numel)
+[rank0]: TypeError: main.<locals>._vl_auto_wrap() got an unexpected keyword argument 'nonwrapped_numel'
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/work/a14_train_vl.py", line 349, in <module>
+[rank1]:     main()
+[rank1]:   File "/root/work/a14_train_vl.py", line 153, in main
+[rank1]:     model = FSDP(model, auto_wrap_policy=_vl_auto_wrap,
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py", line 483, in __init__
+[rank1]:     _auto_wrap(
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_wrap_utils.py", line 102, in _auto_wrap
+[rank1]:     _recursive_wrap(**recursive_wrap_kwargs, **root_kwargs)  # type: ignore[arg-type]
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 538, in _recursive_wrap
+[rank1]:     if auto_wrap_policy(module=module, recurse=True, nonwrapped_numel=nonwrapped_numel):
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 343, in _or_policy
+[rank1]:     return any(
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/wrap.py", line 344, in <genexpr>
+[rank1]:     policy(module=module, recurse=recurse, nonwrapped_numel=nonwrapped_numel)
+[rank1]: TypeError: main.<locals>._vl_auto_wrap() got an unexpected keyword argument 'nonwrapped_numel'
+[ERROR] 2026-12-22-05:20:08 (PID:383691, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+[ERROR] 2026-12-22-05:20:08 (PID:383692, Device:1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+W1222 05:20:12.270000 281473650995232 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 383692 closing signal SIGTERM
+E1222 05:20:12.385000 281473650995232 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 383691) of binary: /root/miniconda3/envs/cm-model/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/cm-model/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+a14_train_vl.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-22_05:20:12
+  host      : dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0.dl-b73c69e007bb3eefb49e2bbd1217cec2.6ed8f5066d3c4c1980a3a48f6eceb1de.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 383691)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

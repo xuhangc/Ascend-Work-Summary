@@ -1,0 +1,14 @@
+[load] file 1/5 model-00005-of-00005.safetensors -> npu (0.3s)
+[load] file 2/5 model-00001-of-00005.safetensors -> npu (1.7s)
+[load] file 3/5 model-00002-of-00005.safetensors -> npu (3.2s)
+[load] file 4/5 model-00003-of-00005.safetensors -> npu (4.7s)
+[load] file 5/5 model-00004-of-00005.safetensors -> npu (5.9s)
+[load] done in 6.3s, quant_linear=False
+offloaded 6.95B linear params to host as int8 (~6.9GB pinned)
+device mem after offload: 2.42 GB
+streaming prefill TTFT=1.80s
+TEXT:
+<think>
+好的，用户让我用三句话介绍自己，并说明运行的硬件。首先，我需要确定用户的需求是什么。他们可能想了解我的基本功能和运行环境，或者是在比较不同的AI模型。接下来，我要确保
+tpot=373ms tokens=48 peak_hbm=16.40GB
+steady-state allocated after 8 steps: 2.43GB

@@ -1,0 +1,324 @@
+{
+  "tag": "v1_lr1e5",
+  "base": "/root/work/models/Qwen3-8B",
+  "sft": "/root/work/results_a02/v1_lr1e5_ckpt",
+  "total": {
+    "dw_norm": 2.863,
+    "w_norm": 2420.92,
+    "rel": 0.001183,
+    "n_tensors": 399
+  },
+  "by_module": {
+    "self_attn.k_proj": {
+      "dw_norm": 0.426,
+      "w_norm": 312.45,
+      "rel": 0.001362,
+      "n_tensors": 36
+    },
+    "self_attn.o_proj": {
+      "dw_norm": 0.873,
+      "w_norm": 646.08,
+      "rel": 0.001351,
+      "n_tensors": 36
+    },
+    "mlp.down_proj": {
+      "dw_norm": 1.493,
+      "w_norm": 1114.54,
+      "rel": 0.00134,
+      "n_tensors": 36
+    },
+    "self_attn.q_proj": {
+      "dw_norm": 0.832,
+      "w_norm": 631.47,
+      "rel": 0.001318,
+      "n_tensors": 36
+    },
+    "mlp.up_proj": {
+      "dw_norm": 1.455,
+      "w_norm": 1122.78,
+      "rel": 0.001296,
+      "n_tensors": 36
+    },
+    "mlp.gate_proj": {
+      "dw_norm": 1.419,
+      "w_norm": 1159.26,
+      "rel": 0.001224,
+      "n_tensors": 36
+    },
+    "self_attn.v_proj": {
+      "dw_norm": 0.424,
+      "w_norm": 354.92,
+      "rel": 0.001196,
+      "n_tensors": 36
+    },
+    "lm_head": {
+      "dw_norm": 0.143,
+      "w_norm": 572.26,
+      "rel": 0.000249,
+      "n_tensors": 1
+    },
+    "model.embed_tokens": {
+      "dw_norm": 0.028,
+      "w_norm": 489.49,
+      "rel": 5.7e-05,
+      "n_tensors": 1
+    },
+    "input_layernorm": {
+      "dw_norm": 0.003,
+      "w_norm": 545.62,
+      "rel": 6e-06,
+      "n_tensors": 36
+    },
+    "self_attn.k_norm": {
+      "dw_norm": 0.001,
+      "w_norm": 136.24,
+      "rel": 4e-06,
+      "n_tensors": 36
+    },
+    "self_attn.q_norm": {
+      "dw_norm": 0.0,
+      "w_norm": 116.98,
+      "rel": 3e-06,
+      "n_tensors": 36
+    },
+    "post_attention_layernorm": {
+      "dw_norm": 0.0,
+      "w_norm": 245.17,
+      "rel": 2e-06,
+      "n_tensors": 36
+    },
+    "model.norm": {
+      "dw_norm": 0.0,
+      "w_norm": 131.34,
+      "rel": 0.0,
+      "n_tensors": 1
+    }
+  },
+  "by_layer": {
+    "non_layer": {
+      "dw_norm": 0.145,
+      "w_norm": 764.42,
+      "rel": 0.00019,
+      "n_tensors": 3
+    },
+    "layer0": {
+      "dw_norm": 0.451,
+      "w_norm": 355.55,
+      "rel": 0.001269,
+      "n_tensors": 11
+    },
+    "layer1": {
+      "dw_norm": 0.399,
+      "w_norm": 272.32,
+      "rel": 0.001465,
+      "n_tensors": 11
+    },
+    "layer2": {
+      "dw_norm": 0.36,
+      "w_norm": 268.52,
+      "rel": 0.001341,
+      "n_tensors": 11
+    },
+    "layer3": {
+      "dw_norm": 0.383,
+      "w_norm": 302.54,
+      "rel": 0.001266,
+      "n_tensors": 11
+    },
+    "layer4": {
+      "dw_norm": 0.439,
+      "w_norm": 364.01,
+      "rel": 0.001205,
+      "n_tensors": 11
+    },
+    "layer5": {
+      "dw_norm": 0.446,
+      "w_norm": 381.72,
+      "rel": 0.001168,
+      "n_tensors": 11
+    },
+    "layer6": {
+      "dw_norm": 0.451,
+      "w_norm": 380.89,
+      "rel": 0.001183,
+      "n_tensors": 11
+    },
+    "layer7": {
+      "dw_norm": 0.452,
+      "w_norm": 379.98,
+      "rel": 0.00119,
+      "n_tensors": 11
+    },
+    "layer8": {
+      "dw_norm": 0.446,
+      "w_norm": 377.63,
+      "rel": 0.00118,
+      "n_tensors": 11
+    },
+    "layer9": {
+      "dw_norm": 0.452,
+      "w_norm": 377.29,
+      "rel": 0.001197,
+      "n_tensors": 11
+    },
+    "layer10": {
+      "dw_norm": 0.46,
+      "w_norm": 380.42,
+      "rel": 0.001209,
+      "n_tensors": 11
+    },
+    "layer11": {
+      "dw_norm": 0.461,
+      "w_norm": 380.89,
+      "rel": 0.00121,
+      "n_tensors": 11
+    },
+    "layer12": {
+      "dw_norm": 0.465,
+      "w_norm": 380.4,
+      "rel": 0.001222,
+      "n_tensors": 11
+    },
+    "layer13": {
+      "dw_norm": 0.467,
+      "w_norm": 377.56,
+      "rel": 0.001237,
+      "n_tensors": 11
+    },
+    "layer14": {
+      "dw_norm": 0.472,
+      "w_norm": 374.38,
+      "rel": 0.001262,
+      "n_tensors": 11
+    },
+    "layer15": {
+      "dw_norm": 0.48,
+      "w_norm": 368.87,
+      "rel": 0.0013,
+      "n_tensors": 11
+    },
+    "layer16": {
+      "dw_norm": 0.488,
+      "w_norm": 369.67,
+      "rel": 0.001319,
+      "n_tensors": 11
+    },
+    "layer17": {
+      "dw_norm": 0.496,
+      "w_norm": 369.51,
+      "rel": 0.001341,
+      "n_tensors": 11
+    },
+    "layer18": {
+      "dw_norm": 0.497,
+      "w_norm": 368.87,
+      "rel": 0.001347,
+      "n_tensors": 11
+    },
+    "layer19": {
+      "dw_norm": 0.502,
+      "w_norm": 370.13,
+      "rel": 0.001356,
+      "n_tensors": 11
+    },
+    "layer20": {
+      "dw_norm": 0.498,
+      "w_norm": 370.39,
+      "rel": 0.001344,
+      "n_tensors": 11
+    },
+    "layer21": {
+      "dw_norm": 0.503,
+      "w_norm": 369.45,
+      "rel": 0.001362,
+      "n_tensors": 11
+    },
+    "layer22": {
+      "dw_norm": 0.505,
+      "w_norm": 375.47,
+      "rel": 0.001346,
+      "n_tensors": 11
+    },
+    "layer23": {
+      "dw_norm": 0.5,
+      "w_norm": 381.92,
+      "rel": 0.00131,
+      "n_tensors": 11
+    },
+    "layer24": {
+      "dw_norm": 0.503,
+      "w_norm": 385.84,
+      "rel": 0.001303,
+      "n_tensors": 11
+    },
+    "layer25": {
+      "dw_norm": 0.505,
+      "w_norm": 385.98,
+      "rel": 0.001308,
+      "n_tensors": 11
+    },
+    "layer26": {
+      "dw_norm": 0.503,
+      "w_norm": 391.31,
+      "rel": 0.001286,
+      "n_tensors": 11
+    },
+    "layer27": {
+      "dw_norm": 0.504,
+      "w_norm": 393.17,
+      "rel": 0.001282,
+      "n_tensors": 11
+    },
+    "layer28": {
+      "dw_norm": 0.497,
+      "w_norm": 395.56,
+      "rel": 0.001256,
+      "n_tensors": 11
+    },
+    "layer29": {
+      "dw_norm": 0.493,
+      "w_norm": 405.71,
+      "rel": 0.001215,
+      "n_tensors": 11
+    },
+    "layer30": {
+      "dw_norm": 0.493,
+      "w_norm": 411.86,
+      "rel": 0.001198,
+      "n_tensors": 11
+    },
+    "layer31": {
+      "dw_norm": 0.496,
+      "w_norm": 420.96,
+      "rel": 0.001179,
+      "n_tensors": 11
+    },
+    "layer32": {
+      "dw_norm": 0.498,
+      "w_norm": 433.31,
+      "rel": 0.001149,
+      "n_tensors": 11
+    },
+    "layer33": {
+      "dw_norm": 0.501,
+      "w_norm": 468.6,
+      "rel": 0.001069,
+      "n_tensors": 11
+    },
+    "layer34": {
+      "dw_norm": 0.506,
+      "w_norm": 467.29,
+      "rel": 0.001084,
+      "n_tensors": 11
+    },
+    "layer35": {
+      "dw_norm": 0.533,
+      "w_norm": 447.7,
+      "rel": 0.001191,
+      "n_tensors": 11
+    }
+  },
+  "n_tensors": 399,
+  "hostname": "dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0",
+  "ts": "2026-12-21 05:46:26"
+}

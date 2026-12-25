@@ -1,0 +1,185 @@
+{
+  "mode": "tp1",
+  "seq": 2048,
+  "decode_steps": 32,
+  "repeat": 1,
+  "ttft_ms": 266.62,
+  "tpot_ms": 198.517,
+  "decode_total_ms": 6352.53,
+  "wall_prefill_s": 0.2666,
+  "wall_total_s": 10.2194,
+  "comm": {
+    "prefill_allreduce_ms": 0.0,
+    "decode_allreduce_ms": 0.0
+  },
+  "mem": {
+    "allocated_gb": 15.552,
+    "reserved_gb": 22.643,
+    "max_allocated_gb": 15.891,
+    "max_reserved_gb": 22.643,
+    "peak_alloc_gb": 15.891,
+    "peak_reserved_gb": 22.643
+  },
+  "trace": {
+    "by_cat_ms": {
+      "other": 5826.5,
+      "norm": 100.66,
+      "matmul": 560.74,
+      "elem": 181.86,
+      "fa": 160.83
+    },
+    "total_device_ms": 6830.6,
+    "top_kernels": [
+      [
+        "other",
+        "Free",
+        5793.69,
+        19385
+      ],
+      [
+        "matmul",
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        454.27,
+        4749
+      ],
+      [
+        "fa",
+        "Dequeue@aclnnIncreFlashAttentionV4",
+        102.52,
+        1152
+      ],
+      [
+        "elem",
+        "Dequeue@aclnnInplaceCopy",
+        68.61,
+        2412
+      ],
+      [
+        "matmul",
+        "Dequeue@aclnnMatmul",
+        53.77,
+        4785
+      ],
+      [
+        "matmul",
+        "aclnnMatmul_MatMulV3Common_MatMulV3",
+        52.71,
+        36
+      ],
+      [
+        "fa",
+        "IncreFlashAttention",
+        45.41,
+        1152
+      ],
+      [
+        "norm",
+        "Dequeue@aclnnRmsNorm",
+        34.14,
+        2442
+      ],
+      [
+        "elem",
+        "Dequeue@aclnnRotaryPositionEmbedding",
+        31.9,
+        2376
+      ],
+      [
+        "norm",
+        "Dequeue@aclnnAddRmsNorm",
+        31.09,
+        2343
+      ],
+      [
+        "elem",
+        "aclnnInplaceCopy_ViewCopyAiCore_ViewCopy",
+        29.52,
+        2376
+      ],
+      [
+        "other",
+        "aclnnContiguous_SliceAiCore_Slice",
+        27.44,
+        2376
+      ],
+      [
+        "norm",
+        "RmsNorm",
+        24.17,
+        2442
+      ],
+      [
+        "elem",
+        "RotaryPositionEmbedding",
+        23.98,
+        2376
+      ],
+      [
+        "elem",
+        "Dequeue@aclnnSwiGlu",
+        14.31,
+        1188
+      ],
+      [
+        "fa",
+        "aclnnFlashAttentionScore_FlashAttentionScore_FlashAttentionScore",
+        11.71,
+        36
+      ],
+      [
+        "norm",
+        "AddRmsNorm",
+        11.26,
+        2343
+      ],
+      [
+        "elem",
+        "SwiGlu",
+        8.81,
+        1188
+      ],
+      [
+        "other",
+        "Dequeue@aclnnEmbedding",
+        2.85,
+        33
+      ],
+      [
+        "elem",
+        "aclnnContiguous_TransposeAiCore_Transpose",
+        2.33,
+        72
+      ],
+      [
+        "elem",
+        "aclnnInplaceCopy_TransposeAiCore_Transpose",
+        1.45,
+        36
+      ],
+      [
+        "other",
+        "aclnnArgMax_ArgMaxV2AiCore_ArgMaxV2",
+        0.79,
+        33
+      ],
+      [
+        "fa",
+        "Dequeue@aclnnFlashAttentionScore",
+        0.74,
+        36
+      ],
+      [
+        "other",
+        "Dequeue@record_event",
+        0.52,
+        36
+      ],
+      [
+        "other",
+        "Dequeue@aclnnArgMax",
+        0.52,
+        33
+      ]
+    ]
+  }
+}

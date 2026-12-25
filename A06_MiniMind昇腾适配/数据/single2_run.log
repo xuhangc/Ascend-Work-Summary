@@ -1,0 +1,5 @@
+[2026-12-22 05:05:37,078] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Model Params: 25.83M
+Trainable Params: 25.830M
+[W1222 05:05:49.819387662 compiler_depend.ts:103] Warning: Non finite check and unscale on NPU device! (function operator())
+Epoch:[1/1](511/512), loss: 6.9187, logits_loss: 6.9187, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min

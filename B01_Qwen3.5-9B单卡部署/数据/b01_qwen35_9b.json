@@ -1,0 +1,51 @@
+{
+  "task": "B01",
+  "model": "/root/work/models/Qwen3.5-9B",
+  "model_type": "qwen3_5",
+  "device": "npu:0",
+  "dtype": "torch.bfloat16",
+  "torch": "2.5.1",
+  "transformers": "5.20.2",
+  "cpu": {
+    "machine": "aarch64",
+    "processor": "aarch64",
+    "python": "3.11.10",
+    "CPU implementer": "0x48"
+  },
+  "params": 7936684544,
+  "load_s": 30.7,
+  "keep_layers": 0,
+  "decode_tokens": 8,
+  "results": [
+    {
+      "prefill_tokens": 64,
+      "ttft_s": 0.2323,
+      "prefill_tok_per_s": 275.54,
+      "decode_tokens": 8,
+      "tpot_ms": 122.26,
+      "decode_tok_per_s": 8.18,
+      "peak_alloc_GB": 20.09,
+      "gen_preview": "在2024年，华为"
+    },
+    {
+      "prefill_tokens": 256,
+      "ttft_s": 0.7511,
+      "prefill_tok_per_s": 340.86,
+      "decode_tokens": 8,
+      "tpot_ms": 98.1,
+      "decode_tok_per_s": 10.19,
+      "peak_alloc_GB": 20.19,
+      "gen_preview": "是计算机科学的一个分支，致力于创建能够"
+    },
+    {
+      "prefill_tokens": 512,
+      "ttft_s": 1.4573,
+      "prefill_tok_per_s": 351.34,
+      "decode_tokens": 8,
+      "tpot_ms": 90.67,
+      "decode_tok_per_s": 11.03,
+      "peak_alloc_GB": 20.31,
+      "gen_preview": "是计算机科学的一个分支，致力于创建能够"
+    }
+  ]
+}

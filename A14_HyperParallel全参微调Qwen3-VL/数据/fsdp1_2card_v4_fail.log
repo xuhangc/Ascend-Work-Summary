@@ -1,0 +1,101 @@
+W1222 05:26:28.630000 281473787007008 torch/distributed/run.py:779] 
+W1222 05:26:28.630000 281473787007008 torch/distributed/run.py:779] *****************************************
+W1222 05:26:28.630000 281473787007008 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:26:28.630000 281473787007008 torch/distributed/run.py:779] *****************************************
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.48it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.47it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.31it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.30it/s]
+[fsdp1_2card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=5.4, tf=4.57.6
+[fsdp1_2card] FSDP1 wrap done, setup_s=0.8
+[fsdp1_2card] eval_loss_before(heldout12)=19.3797
+[rank0]:[W1222 05:27:02.285488183 compiler_depend.ts:387] Warning: E69999: Inner Error!
+E69999: [PID: 385594] 2026-12-22-05:27:02.603.647 op[Conv3DBackpropFilter4], illegal format of x.[FUNC:Conv3DBackpropFilterInfer][FILE:nn_calculation_ops.cc][LINE:9783]
+        TraceBack (most recent call last):
+       Sessin_id 0 does not exist, graph_id 3[FUNC:GetJsonObject][FILE:analyzer.cc][LINE:155]
+       Param:graph_info is nullptr, check invalid[FUNC:DoAnalyze][FILE:analyzer.cc][LINE:253]
+       Param:graph_info is nullptr, check invalid[FUNC:SaveAnalyzerDataToFile][FILE:analyzer.cc][LINE:210]
+       Call InferShapeAndType for node:Conv3DBackpropFilter4(Conv3DBackpropFilter) failed[FUNC:Infer][FILE:infershape_pass.cc][LINE:117]
+       process pass InferShapePass on node:Conv3DBackpropFilter4 failed, ret:4294967295[FUNC:RunPassesOnNode][FILE:base_pass.cc][LINE:563]
+       build graph failed, graph id:3, ret:1343242270[FUNC:BuildModelWithGraphId][FILE:ge_generator.cc][LINE:1615]
+       [Build][SingleOpModel]call ge interface generator.BuildSingleOpModel failed. ge result = 1343242270[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:161]
+       [Build][Op]Fail to build op model[FUNC:ReportInnerError][FILE:log_inner.cpp][LINE:145]
+       build op model failed, result = 500002[FUNC:ReportInnerError][FILE:log_inner.cpp][LINE:145]
+ (function ExecFunc)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/work/a14_train_vl.py", line 350, in <module>
+[rank1]:     main()
+[rank1]:   File "/root/work/a14_train_vl.py", line 261, in main
+[rank1]:     o.loss.backward()
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/_tensor.py", line 521, in backward
+[rank1]:     torch.autograd.backward(
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/autograd/__init__.py", line 289, in backward
+[rank1]:     _engine_run_backward(
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/autograd/graph.py", line 768, in _engine_run_backward
+[rank1]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[rank1]:     return func(*args, **kwargs)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 755, in _post_backward_hook
+[rank1]:     _reduce_grad(state, handle)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 874, in _reduce_grad
+[rank1]:     grad_to_offload = _accumulate_sharded_grad(state, handle, new_sharded_grad)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 906, in _accumulate_sharded_grad
+[rank1]:     _cast_grad_to_param_dtype(state, sharded_grad, flat_param)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 1037, in _cast_grad_to_param_dtype
+[rank1]:     sharded_grad.data = sharded_grad.data.to(dtype=param.dtype)
+[rank1]: RuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is Conv3DBackpropFilter.
+[rank1]: Since the operator is called asynchronously, the stacktrace may be inaccurate. If you want to get the accurate stacktrace, pleace set the environment variable ASCEND_LAUNCH_BLOCKING=1.
+[rank1]: [ERROR] 2026-12-22-05:27:02 (PID:385595, Device:1, RankID:1) ERR00100 PTA call acl api failed
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/work/a14_train_vl.py", line 350, in <module>
+[rank0]:     main()
+[rank0]:   File "/root/work/a14_train_vl.py", line 261, in main
+[rank0]:     o.loss.backward()
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/_tensor.py", line 521, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/autograd/__init__.py", line 289, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/autograd/graph.py", line 768, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 755, in _post_backward_hook
+[rank0]:     _reduce_grad(state, handle)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 874, in _reduce_grad
+[rank0]:     grad_to_offload = _accumulate_sharded_grad(state, handle, new_sharded_grad)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 906, in _accumulate_sharded_grad
+[rank0]:     _cast_grad_to_param_dtype(state, sharded_grad, flat_param)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/fsdp/_runtime_utils.py", line 1037, in _cast_grad_to_param_dtype
+[rank0]:     sharded_grad.data = sharded_grad.data.to(dtype=param.dtype)
+[rank0]: RuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is Conv3DBackpropFilter.
+[rank0]: Since the operator is called asynchronously, the stacktrace may be inaccurate. If you want to get the accurate stacktrace, pleace set the environment variable ASCEND_LAUNCH_BLOCKING=1.
+[rank0]: [ERROR] 2026-12-22-05:27:02 (PID:385594, Device:0, RankID:0) ERR00100 PTA call acl api failed
+W1222 05:27:08.721000 281473787007008 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 385595 closing signal SIGTERM
+E1222 05:27:09.937000 281473787007008 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 385594) of binary: /root/miniconda3/envs/cm-model/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/cm-model/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+a14_train_vl.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-22_05:27:08
+  host      : dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0.dl-b73c69e007bb3eefb49e2bbd1217cec2.6ed8f5066d3c4c1980a3a48f6eceb1de.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 385594)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

@@ -1,0 +1,44 @@
+{
+  "probe_date": "2026-12-24",
+  "task": "B08",
+  "probes": [
+    {
+      "item": "Qwen4 config 架构与 MTP 相关字段",
+      "command": "python3 json.load /root/work/models/Qwen4-35B-A3B/config.json (top + text_config)",
+      "result": "model_type=qwen4_moe; architectures=[Qwen4MoeForConditionalGeneration]; text_config.model_type=qwen4_moe_text; transformers_version=5.26.0.dev0; num_hidden_layers=40; num_experts=256; num_experts_per_tok=8; text_config 含 mtp / mtp_num_hidden_layers / mtp_use_dedicated_embeddings 字段; 无 quantization_config (bf16, 106G, 33 分片)。",
+      "conclusion": "模型自带 MTP 配置字段, 但架构 qwen4_moe 需 transformers >=5.26; 现栈连 config 都解析不了, MTP 基线无从建立。"
+    },
+    {
+      "item": "pip 镜像可用 transformers 版本 (带代理)",
+      "command": "/root/work/venv_vllm/bin/pip index versions transformers",
+      "result": "最新 5.27.1, 列表含 5.26.0 / 5.27.0; INSTALLED (venv_vllm) 4.51.3。pydeps5 为 PYTHONPATH 目录, transformers 5.20.2, 无 qwen4/qwen4_moe modeling 目录 (仅 qwen4_exp)。",
+      "conclusion": "版本可从镜像升级 (纠正'5.26dev 不存在'假设), 但现装 5.20.2/4.51.3 均不支持 qwen4_moe; 升级须新建隔离 venv, 不可污染 venv_vllm/pydeps5。"
+    },
+    {
+      "item": "AutoConfig 加载 Qwen4 (config-only, CPU, 未上 NPU)",
+      "command": "TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/root/work/pydeps5 python3 -c \"from transformers import AutoConfig; AutoConfig.from_pretrained('/root/work/models/Qwen4-35B-A3B')\"",
+      "result": "KeyError: 'qwen4_moe' 后 ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. ...",
+      "conclusion": "与 B08 数据/b08_autoconfig_probe.log 一致, 独立复现: 现栈无法解析 Qwen4 config, 更谈不上 MTP serve 基线。"
+    },
+    {
+      "item": "transformers 5.27.1 wheel 含 qwen4_moe (仅下载到 /tmp, 未安装)",
+      "command": "pip download --no-deps -d /tmp/tf_probe5271 transformers==5.27.1; zipfile 列 qwen4* 条目",
+      "result": "14.0MB wheel 下载成功; qwen4_entries_count=12, 含 transformers/models/qwen4_moe/modeling_qwen4_moe.py。",
+      "conclusion": "transformers 层可解除, 但只解决'能读 config', 不解决'能 serve + MTP 投机解码'。"
+    },
+    {
+      "item": "vllm 0.9.1 Qwen4 / MTP 后端探测",
+      "command": "ls venv_vllm/.../vllm/model_executor/models/ | grep -i qwen; grep -ril qwen4 /root/work/venv_vllm/.../vllm/; import 版本打印",
+      "result": "tf 4.51.3 / torch 2.5.1 / vllm 0.9.1; 模型目录止于 qwen3_moe; grep -ril qwen4 全包零命中。",
+      "conclusion": "vllm 0.9.1 无 Qwen4 后端, MTP 投机解码基线 (开/关对照、接受长度、吞吐) 无框架可跑。"
+    },
+    {
+      "item": "vllm / vllm-ascend 镜像最新版本与官方要求差距",
+      "command": "pip index versions vllm; pip index versions vllm-ascend (带代理)",
+      "result": "vllm 最新 0.35.0 (INSTALLED 0.9.1+empty); vllm-ascend 最新 0.30.0.post2 (INSTALLED 0.9.1)。",
+      "conclusion": "官方要求 vllm >=0.36.0 nightly + 专用镜像 quay.io/ascend/vllm-ascend:qwen4-35b-a3b; 稳定镜像最高 0.35.0/0.30.0.post2, 是否含 Qwen4+MTP 未验证 (未下载大 wheel)。双卡 TP2 按指示放弃后, 官方仅 TP2 W4A8 配方也失去硬件前提。"
+    }
+  ],
+  "blocker_confirmed": true,
+  "summary": "B08 阻断坐实: MTP 投机解码基线需要先有可 serve 的 Qwen4 (开/关投机对照), 而现栈 vllm-ascend 0.9.1 无 Qwen4 后端、pydeps5 5.20.2 连 config 都解析不了 (KeyError 'qwen4_moe')。新证据修正了'依赖不存在'的表述: transformers 5.26.0/5.27.1 在镜像可得且含 qwen4_moe, github 经代理可达; 真正未解的是支持 Qwen4+MTP 的新版 serving 栈 (需占 NPU 验证) 与 TP2 配方在单卡放弃双卡后的前提缺失。本次未启动任何 serve, 未测接受长度/吞吐。"
+}

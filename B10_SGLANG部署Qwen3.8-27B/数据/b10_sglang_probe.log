@@ -1,0 +1,22 @@
+B10 sglang-ascend 可得性探测 — 2026-12-24 21:41:16 CST
+方式：SSH ascend-huanxin（非交互，BatchMode），纯 pip 查询，只读，未安装任何包，未 source /root/work/env.sh，未用 NPU。
+注：首轮（未带代理）服务器 DNS 临时故障（Temporary failure in name resolution），pip 仅重试未出结论；下轮带代理 http://172.16.0.4:3928 后复查，结论以本轮为准。首轮本地已装检查同样显示系统与 venv_vllm 均未安装 sglang。
+
+=== attempt 2 (with proxy http://172.16.0.4:3928) ===
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+--- venv_vllm pip: pip index versions sglang-ascend ---
+ERROR: No matching distribution found for sglang-ascend
+--- system pip: pip index versions sglang-ascend ---
+WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.
+ERROR: No matching distribution found for sglang-ascend
+--- venv_vllm pip: pip index versions sglang (上游对照) ---
+sglang (1.0.1)
+Available versions: 1.0.1, 1.0.0, 0.5.23, 0.5.22, 0.5.21, 0.5.20, 0.5.19, 0.5.18, 0.5.17, 0.5.16, 0.5.15.post1, 0.5.15, 0.5.14, 0.5.13.post1, 0.5.13, 0.5.12.post1, 0.5.12, 0.5.11, 0.5.10.post1, 0.5.10, 0.5.9, 0.5.8.post1, 0.5.8, 0.5.7, 0.5.6.post2, 0.5.6.post1, 0.5.6, 0.5.5.post3, 0.5.5.post2, 0.5.5.post1, 0.5.5, 0.5.4.post3, 0.5.4.post2, 0.5.4.post1, 0.5.4, 0.5.3.post3, 0.5.3.post2, 0.5.3.post1, 0.5.3, 0.5.2, 0.5.1.post3, 0.5.1.post2, 0.5.1.post1, 0.5.1, 0.4.10.post2, 0.4.10.post1, 0.4.10, 0.4.9.post6, 0.4.9.post5, 0.4.9.post4, 0.4.9.post3, 0.4.9.post2, 0.4.9.post1, 0.4.9, 0.4.8.post1, 0.4.8, 0.4.7.post1, 0.4.7, 0.4.6.post5, 0.4.6.post4, 0.4.6.post3, 0.4.6.post2, 0.4.6.post1, 0.4.6, 0.4.5.post3, 0.4.5.post2, 0.4.5.post1, 0.4.5, 0.4.4.post4, 0.4.4.post3, 0.4.4.post2, 0.4.4.post1, 0.4.4, 0.4.3.post4, 0.4.3.post3, 0.4.3.post2, 0.4.3.post1, 0.4.3, 0.4.2.post4, 0.4.2.post3, 0.4.2.post2, 0.4.2.post1, 0.4.2, 0.4.1.post7, 0.4.1.post6, 0.4.1.post5, 0.4.1.post4, 0.4.1.post3, 0.4.1.post2, 0.4.1.post1, 0.4.1, 0.4.0.post2, 0.4.0.post1, 0.4.0, 0.3.6.post3, 0.3.6.post2, 0.3.6.post1, 0.3.6, 0.3.5.post2, 0.3.5.post1, 0.3.5, 0.3.4.post2, 0.3.4.post1, 0.3.4, 0.3.3.post1, 0.3.3, 0.3.2, 0.3.1.post3, 0.3.1.post2, 0.3.1.post1, 0.3.1, 0.3.0, 0.2.15, 0.2.14.post2, 0.2.14.post1, 0.2.14, 0.2.13, 0.2.12, 0.2.11, 0.2.10, 0.2.9.post1, 0.2.9, 0.2.8, 0.2.7, 0.2.6, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0, 0.1.26, 0.1.25, 0.1.24, 0.1.22, 0.1.21, 0.1.20, 0.1.19, 0.1.18, 0.1.17, 0.1.16, 0.1.15, 0.1.14, 0.1.13, 0.1.12, 0.1.11, 0.1.10, 0.1.9, 0.1.7, 0.1.6, 0.1.5, 0.1.4, 0.1.3
+--- installed check ---
+(venv_vllm: no sglang installed)
+(system: no sglang installed)
+--- pip index-url (venv_vllm) ---
+global.index='https://mirrors.aliyun.com/pypi'
+global.index-url='https://mirrors.aliyun.com/pypi/simple'
+global.extra-index-url='\nhttps://mirrors.aliyun.com/pypi/simple/\nhttps://pypi.tuna.tsinghua.edu.cn/simple/'
+global.index-url='https://pypi.tuna.tsinghua.edu.cn/simple/'

@@ -1,0 +1,111 @@
+W1222 05:08:29.571000 281473173032992 torch/distributed/run.py:779] 
+W1222 05:08:29.571000 281473173032992 torch/distributed/run.py:779] *****************************************
+W1222 05:08:29.571000 281473173032992 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:08:29.571000 281473173032992 torch/distributed/run.py:779] *****************************************
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.99it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  2.18it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.49it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.60it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.55it/s]
+[hp_2card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=57.6, tf=4.57.6
+/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch_npu/utils/storage.py:38: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  if self.device.type != 'cpu':
+[hp_2card] fully_shard: 24 vision blocks + 36 text layers + root, setup_s=1.2
+..[hp_2card] eval_loss_before(heldout12)=19.4007
+[rank0]:[W1222 05:10:09.748710271 compiler_depend.ts:387] Warning: E69999: Inner Error!
+E69999: [PID: 377575] 2026-12-22-05:10:09.138.944 op[Conv3DBackpropFilter4], illegal format of x.[FUNC:Conv3DBackpropFilterInfer][FILE:nn_calculation_ops.cc][LINE:9783]
+        TraceBack (most recent call last):
+       Sessin_id 0 does not exist, graph_id 3[FUNC:GetJsonObject][FILE:analyzer.cc][LINE:155]
+       Param:graph_info is nullptr, check invalid[FUNC:DoAnalyze][FILE:analyzer.cc][LINE:253]
+       Param:graph_info is nullptr, check invalid[FUNC:SaveAnalyzerDataToFile][FILE:analyzer.cc][LINE:210]
+       Call InferShapeAndType for node:Conv3DBackpropFilter4(Conv3DBackpropFilter) failed[FUNC:Infer][FILE:infershape_pass.cc][LINE:117]
+       process pass InferShapePass on node:Conv3DBackpropFilter4 failed, ret:4294967295[FUNC:RunPassesOnNode][FILE:base_pass.cc][LINE:563]
+       build graph failed, graph id:3, ret:1343242270[FUNC:BuildModelWithGraphId][FILE:ge_generator.cc][LINE:1615]
+       [Build][SingleOpModel]call ge interface generator.BuildSingleOpModel failed. ge result = 1343242270[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:161]
+       [Build][Op]Fail to build op model[FUNC:ReportInnerError][FILE:log_inner.cpp][LINE:145]
+       build op model failed, result = 500002[FUNC:ReportInnerError][FILE:log_inner.cpp][LINE:145]
+ (function ExecFunc)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/work/a14_train_vl.py", line 331, in <module>
+[rank0]:     main()
+[rank0]:   File "/root/work/a14_train_vl.py", line 250, in main
+[rank0]:     opt.step()
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/optim/optimizer.py", line 484, in wrapper
+[rank0]:     out = func(*args, **kwargs)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/optim/optimizer.py", line 89, in _use_grad
+[rank0]:     ret = func(self, *args, **kwargs)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/optim/adamw.py", line 216, in step
+[rank0]:     has_complex = self._init_group(
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/optim/adamw.py", line 155, in _init_group
+[rank0]:     state["exp_avg"] = torch.zeros_like(
+[rank0]:   File "/root/work/hyper-parallel/hyper_parallel/core/dtensor/dtensor_base.py", line 90, in __torch_function__
+[rank0]:     out = _OP_DISPATCHER.dispatch(func, args, kwargs)
+[rank0]:   File "/root/work/hyper-parallel/hyper_parallel/core/shard/_op_dispatch.py", line 854, in dispatch
+[rank0]:     result = op_call(*self._unwrap_args(args), **self._unwrap_kwargs(kwargs))
+[rank0]: RuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is Conv3DBackpropFilter.
+[rank0]: Since the operator is called asynchronously, the stacktrace may be inaccurate. If you want to get the accurate stacktrace, pleace set the environment variable ASCEND_LAUNCH_BLOCKING=1.
+[rank0]: [ERROR] 2026-12-22-05:10:09 (PID:377575, Device:0, RankID:0) ERR00100 PTA call acl api failed
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/work/a14_train_vl.py", line 331, in <module>
+[rank1]:     main()
+[rank1]:   File "/root/work/a14_train_vl.py", line 248, in main
+[rank1]:     o = model(**inputs)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1603, in _call_impl
+[rank1]:     result = forward_call(*args, **kwargs)
+[rank1]:   File "/root/work/tf4x/transformers/utils/generic.py", line 1072, in wrapper
+[rank1]:     outputs = func(self, *args, **kwargs)
+[rank1]:   File "/root/work/tf4x/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+[rank1]:     outputs = self.model(
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "/root/work/tf4x/transformers/utils/generic.py", line 1072, in wrapper
+[rank1]:     outputs = func(self, *args, **kwargs)
+[rank1]:   File "/root/work/tf4x/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+[rank1]:     image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+[rank1]:   File "/root/work/tf4x/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+[rank1]:     image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "/root/work/tf4x/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 716, in forward
+[rank1]:     pos_embeds = self.fast_pos_embed_interpolate(grid_thw)
+[rank1]:   File "/root/work/tf4x/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 688, in fast_pos_embed_interpolate
+[rank1]:     patch_pos_embeds = patch_pos_embeds.split([h * w for h, w in zip(grid_hs, grid_ws)])
+[rank1]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/_tensor.py", line 917, in split
+[rank1]:     return torch._VF.split_with_sizes(self, split_size, dim)
+[rank1]: RuntimeError: split_with_sizes expects split_sizes have only non-negative entries, but got split_sizes=[-4580793685566832552]
+W1222 05:10:15.796000 281473173032992 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 377576 closing signal SIGTERM
+/root/miniconda3/envs/cm-model/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 30 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+E1222 05:10:16.412000 281473173032992 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 377575) of binary: /root/miniconda3/envs/cm-model/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/cm-model/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+a14_train_vl.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-22_05:10:15
+  host      : dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0.dl-b73c69e007bb3eefb49e2bbd1217cec2.6ed8f5066d3c4c1980a3a48f6eceb1de.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 377575)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

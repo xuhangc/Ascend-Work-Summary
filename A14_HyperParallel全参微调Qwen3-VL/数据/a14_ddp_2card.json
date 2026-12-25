@@ -1,0 +1,526 @@
+{
+  "tag": "ddp_2card",
+  "backend": "ddp",
+  "world": 2,
+  "model": "Qwen3-VL-4B",
+  "n_params_B": 4.438,
+  "steps": 80,
+  "lr": 2e-05,
+  "bs": 1,
+  "train_samples": 24,
+  "heldout_samples": 12,
+  "shard_setup_s": 0.0,
+  "peak_after_load_GB": 8.95,
+  "peak_alloc_GB": 53.69,
+  "peak_reserved_GB": 55.66,
+  "oom": false,
+  "oom_msg": "",
+  "wall_train_s": 77.0,
+  "eval_loss_before": 19.4007,
+  "eval_loss_after": 0.064,
+  "loss_first10": 9.7037,
+  "loss_last10": 0.0669,
+  "avg_step_s": 0.946,
+  "achieved_TFLOPS": 3.6,
+  "mfu_pct_assume_376TFLOPS": 0.96,
+  "comm_bench": {
+    "all_gather_GBps": 34.2,
+    "all_reduce_GBps": 9.1
+  },
+  "comm_estimate": {
+    "recv_per_step_GB": 7.61,
+    "est_comm_s_per_step": 0.836,
+    "step_s": 0.946,
+    "comm_share_est": 0.884,
+    "note": "粗估: 按切分量/实测HCCL带宽; HP prefetch/overlap 使实际通信大部分被计算掩盖"
+  },
+  "gen_samples": [],
+  "per_step": [
+    {
+      "step": 0,
+      "loss": 18.6904,
+      "time_s": 6.047,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 1,
+      "loss": 12.6746,
+      "time_s": 0.917,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 2,
+      "loss": 11.2542,
+      "time_s": 0.894,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 3,
+      "loss": 9.3059,
+      "time_s": 0.895,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 4,
+      "loss": 8.7372,
+      "time_s": 0.924,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 5,
+      "loss": 7.7936,
+      "time_s": 0.905,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 6,
+      "loss": 7.6031,
+      "time_s": 0.881,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 7,
+      "loss": 7.1838,
+      "time_s": 0.88,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 8,
+      "loss": 7.0182,
+      "time_s": 0.888,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 9,
+      "loss": 6.7755,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 10,
+      "loss": 6.6594,
+      "time_s": 0.882,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 11,
+      "loss": 6.4938,
+      "time_s": 0.885,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 12,
+      "loss": 6.2647,
+      "time_s": 0.883,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 13,
+      "loss": 6.0984,
+      "time_s": 0.886,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 14,
+      "loss": 5.8779,
+      "time_s": 0.887,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 15,
+      "loss": 5.6501,
+      "time_s": 0.886,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 16,
+      "loss": 5.4468,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 17,
+      "loss": 5.2554,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 18,
+      "loss": 5.1214,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 19,
+      "loss": 4.9133,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 20,
+      "loss": 4.7295,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 21,
+      "loss": 4.4442,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 22,
+      "loss": 4.3415,
+      "time_s": 0.884,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 23,
+      "loss": 4.1101,
+      "time_s": 0.884,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 24,
+      "loss": 3.9438,
+      "time_s": 0.9,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 25,
+      "loss": 3.7048,
+      "time_s": 0.882,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 26,
+      "loss": 3.5,
+      "time_s": 0.874,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 27,
+      "loss": 3.3331,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 28,
+      "loss": 3.0892,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 29,
+      "loss": 2.8775,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 30,
+      "loss": 2.7004,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 31,
+      "loss": 2.5057,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 32,
+      "loss": 2.2965,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 33,
+      "loss": 2.2339,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 34,
+      "loss": 1.8994,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 35,
+      "loss": 1.7303,
+      "time_s": 0.895,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 36,
+      "loss": 1.5677,
+      "time_s": 0.894,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 37,
+      "loss": 1.3593,
+      "time_s": 0.883,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 38,
+      "loss": 1.2313,
+      "time_s": 0.872,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 39,
+      "loss": 1.0898,
+      "time_s": 0.873,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 40,
+      "loss": 0.9267,
+      "time_s": 0.873,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 41,
+      "loss": 0.8127,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 42,
+      "loss": 0.7107,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 43,
+      "loss": 0.6089,
+      "time_s": 0.88,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 44,
+      "loss": 0.5225,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 45,
+      "loss": 0.4271,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 46,
+      "loss": 0.3707,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 47,
+      "loss": 0.3251,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 48,
+      "loss": 0.3135,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 49,
+      "loss": 0.2479,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 50,
+      "loss": 0.2193,
+      "time_s": 0.885,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 51,
+      "loss": 0.2324,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 52,
+      "loss": 0.1829,
+      "time_s": 0.886,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 53,
+      "loss": 0.1531,
+      "time_s": 0.883,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 54,
+      "loss": 0.1524,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 55,
+      "loss": 0.1277,
+      "time_s": 0.884,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 56,
+      "loss": 0.1266,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 57,
+      "loss": 0.1198,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 58,
+      "loss": 0.1031,
+      "time_s": 0.874,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 59,
+      "loss": 0.0986,
+      "time_s": 0.874,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 60,
+      "loss": 0.095,
+      "time_s": 0.889,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 61,
+      "loss": 0.0887,
+      "time_s": 0.876,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 62,
+      "loss": 0.0841,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 63,
+      "loss": 0.0791,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 64,
+      "loss": 0.0772,
+      "time_s": 0.873,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 65,
+      "loss": 0.0757,
+      "time_s": 0.882,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 66,
+      "loss": 0.0789,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 67,
+      "loss": 0.0761,
+      "time_s": 0.875,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 68,
+      "loss": 0.0731,
+      "time_s": 0.877,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 69,
+      "loss": 0.0652,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 70,
+      "loss": 0.0634,
+      "time_s": 0.881,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 71,
+      "loss": 0.0678,
+      "time_s": 0.881,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 72,
+      "loss": 0.0927,
+      "time_s": 0.881,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 73,
+      "loss": 0.0673,
+      "time_s": 0.879,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 74,
+      "loss": 0.0609,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 75,
+      "loss": 0.0831,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 76,
+      "loss": 0.0568,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 77,
+      "loss": 0.0553,
+      "time_s": 0.884,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 78,
+      "loss": 0.062,
+      "time_s": 0.878,
+      "peak_GB": 53.69
+    },
+    {
+      "step": 79,
+      "loss": 0.06,
+      "time_s": 0.88,
+      "peak_GB": 53.69
+    }
+  ],
+  "versions": {
+    "torch": "2.4.0",
+    "torch_npu": "2.4.0.post2",
+    "transformers": "4.57.6",
+    "backend_repo": "hyper-parallel@main"
+  }
+}

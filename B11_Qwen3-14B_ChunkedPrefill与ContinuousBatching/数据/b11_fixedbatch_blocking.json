@@ -1,0 +1,45 @@
+{
+ "tag": "b11_fixedbatch",
+ "model": "qwen3-14b",
+ "long_tokens": 4000,
+ "short_tokens": 200,
+ "solo_ttft_s": [
+  0.782,
+  0.127,
+  0.14
+ ],
+ "long_ttft_s": 0.206,
+ "short_ttft_inflight_s": [
+  0.255,
+  0.255,
+  0.254
+ ],
+ "n_out": [
+  [
+   "long",
+   22,
+   1.37
+  ],
+  [
+   "short0",
+   16,
+   1.07
+  ],
+  [
+   "short1",
+   16,
+   1.07
+  ],
+  [
+   "short2",
+   16,
+   1.07
+  ]
+ ],
+ "short_delta_s": [
+  -0.095,
+  -0.095,
+  -0.096
+ ],
+ "solo_mean_ttft_s": 0.35
+}

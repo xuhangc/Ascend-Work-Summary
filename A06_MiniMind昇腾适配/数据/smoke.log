@@ -1,0 +1,25 @@
+=== make 64-sample subset ===
+64 /root/work/minimind_data/pretrain_smoke64.jsonl
+=== npu-smi idle ===
+| 1     910B2               | OK            | 88.3        33                0    / 0             |
+| 0                         | 0000:01:00.0  | 0           0    / 0          3415 / 65536         |
+| 7     910B2               | OK            | 88.4        34                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3404 / 65536         |
+=== single-card pretrain smoke (64 samples, bs8, 1ep => 8 steps) ===
+[2026-12-22 04:54:21,448] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Model Params: 25.83M
+Trainable Params: 25.830M
+Downloading data files:   0%|          | 0/1 [00:00<?, ?it/s]Downloading data files: 100%|██████████| 1/1 [00:00<00:00, 4554.08it/s]
+Extracting data files:   0%|          | 0/1 [00:00<?, ?it/s]Extracting data files: 100%|██████████| 1/1 [00:00<00:00, 445.21it/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 64 examples [00:00, 10573.32 examples/s]
+[W1222 04:54:33.435364271 compiler_depend.ts:103] Warning: Non finite check and unscale on NPU device! (function operator())
+Epoch:[1/1](1/8), loss: 8.9506, logits_loss: 8.9506, aux_loss: 0.0000, lr: 0.00048287, epoch_time: 0.0min
+Epoch:[1/1](2/8), loss: 8.8945, logits_loss: 8.8945, aux_loss: 0.0000, lr: 0.00043410, epoch_time: 0.0min
+Epoch:[1/1](3/8), loss: 8.8848, logits_loss: 8.8848, aux_loss: 0.0000, lr: 0.00036110, epoch_time: 0.0min
+Epoch:[1/1](4/8), loss: 8.9262, logits_loss: 8.9262, aux_loss: 0.0000, lr: 0.00027500, epoch_time: 0.0min
+Epoch:[1/1](5/8), loss: 8.8898, logits_loss: 8.8898, aux_loss: 0.0000, lr: 0.00018890, epoch_time: 0.0min
+Epoch:[1/1](6/8), loss: 8.9004, logits_loss: 8.9004, aux_loss: 0.0000, lr: 0.00011590, epoch_time: 0.0min
+Epoch:[1/1](7/8), loss: 8.9208, logits_loss: 8.9208, aux_loss: 0.0000, lr: 0.00006713, epoch_time: 0.0min
+Epoch:[1/1](8/8), loss: 8.7539, logits_loss: 8.7539, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min
+SMOKE-EXIT=0 ELAPSED=28s
+=== A06-SMOKE-DONE ===

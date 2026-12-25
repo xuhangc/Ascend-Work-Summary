@@ -1,0 +1,56 @@
+{
+  "probe_date": "2026-12-24",
+  "task": "B02",
+  "probes": [
+    {
+      "item": "Qwen4 config 架构与版本标注",
+      "command": "python3 json.load /root/work/models/Qwen4-35B-A3B/config.json (top + text_config 字段)",
+      "result": "model_type=qwen4_moe; architectures=[Qwen4MoeForConditionalGeneration]; text_config.model_type=qwen4_moe_text; transformers_version=5.26.0.dev0; dtype=bfloat16; num_hidden_layers=40; hidden_size=2048; num_experts=256; num_experts_per_tok=8; max_position_embeddings=1048576; 无 quantization_config (bf16 原始权重, 磁盘 106G, 33 分片)",
+      "conclusion": "模型为未发布架构 qwen4_moe, config 自身标注需 transformers 5.26.0.dev0; 无量化配置, 单卡 64GB 装不下 bf16 全量。"
+    },
+    {
+      "item": "pip 镜像可用 transformers 版本 (带代理 http://172.16.0.4:3928)",
+      "command": "/root/work/venv_vllm/bin/pip index versions transformers",
+      "result": "transformers (5.27.1); Available versions 含 5.27.1, 5.27.0, 5.26.0, 5.25.1 ... 5.20.2 ...; INSTALLED: 4.51.3 (venv_vllm)。无代理时 pip 报 NameResolutionError: Temporary failure in name resolution (mirrors.aliyun.com)。",
+      "conclusion": "纠正简报假设: aliyun/tuna 镜像已有稳定版 5.26.0 与 5.27.1, 5.26dev 不再是唯一路径; 但现装 venv 为 4.51.3, 升级需新建隔离 venv, 不可污染 serving 栈。"
+    },
+    {
+      "item": "pydeps5 实际形态与已装 transformers 版本",
+      "command": "ls /root/work/pydeps5/; cat transformers-*/METADATA; PYTHONPATH=/root/work/pydeps5 python3 -c 'import transformers; print(transformers.__version__)'",
+      "result": "pydeps5 是 PYTHONPATH 纯包目录 (无 bin/python, 非 venv), transformers-5.20.2.dist-info; 打印 5.20.2。transformers/models/ 下有 qwen4_exp 但无 qwen4 / qwen4_moe 目录。",
+      "conclusion": "现用 5.20.2 无 qwen4_moe modeling, 架构解析必然失败。"
+    },
+    {
+      "item": "AutoConfig 加载 Qwen4 (config-only, CPU, 未加载权重/未上 NPU)",
+      "command": "TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/root/work/pydeps5 python3 -c \"from transformers import AutoConfig; AutoConfig.from_pretrained('/root/work/models/Qwen4-35B-A3B')\"",
+      "result": "KeyError: 'qwen4_moe' 后 ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date. ... pip install git+https://github.com/huggingface/transformers.git",
+      "conclusion": "5.20.2 精确报错坐实: 连 config 解析都过不了, 任何基于现栈的加载/serve 均无从谈起。"
+    },
+    {
+      "item": "transformers 5.27.1 wheel 可下载性与 qwen4 含量 (仅 pip download --no-deps -d /tmp, 未安装)",
+      "command": "pip download --no-deps -d /tmp/tf_probe5271 transformers==5.27.1; zipfile 列 wheel 内 qwen4* 条目",
+      "result": "下载成功 14.0MB transformers-5.27.1-py3-none-any.whl; qwen4_entries_count=12, 含 transformers/models/qwen4_moe/modeling_qwen4_moe.py 与 configuration_qwen4_moe.py。",
+      "conclusion": "transformers 版本阻断可解除 (镜像可达 + wheel 含 qwen4_moe); 但需新建隔离 venv 且 tf 5.20.2 已提示 PyTorch >= 2.6 required, 现 torch 2.5.1 不满足, 升级链是工程量而非死锁。"
+    },
+    {
+      "item": "vllm 0.9.1 Qwen4 支持探测 (source env.sh 后, 只读)",
+      "command": "ls venv_vllm/.../vllm/model_executor/models/ | grep -i qwen; grep -ril qwen4 /root/work/venv_vllm/.../vllm/ ; /root/work/venv_vllm/bin/python -c import versions",
+      "result": "venv 版本: tf 4.51.3, torch 2.5.1, vllm 0.9.1。模型目录止于 qwen3 / qwen3_moe (另有 qwen2*); grep -ril qwen4 全包零命中。",
+      "conclusion": "vllm 0.9.1 无任何 Qwen4 后端, serve 路径不存在。"
+    },
+    {
+      "item": "vllm / vllm-ascend / torch 镜像最新版本",
+      "command": "pip index versions vllm; pip index versions vllm-ascend; pip index versions torch (带代理)",
+      "result": "vllm 最新 0.35.0 (INSTALLED 0.9.1+empty); vllm-ascend 最新 0.30.0.post2 (INSTALLED 0.9.1); torch 最新 2.16.0 (INSTALLED 2.5.1)。",
+      "conclusion": "官方要求的 vllm >=0.36.0 nightly 不在稳定镜像; 即使升到镜像最新 0.35.0/0.30.0.post2, 是否含 Qwen4 后端仍未验证 (本次未下载大 wheel)。"
+    },
+    {
+      "item": "外网可达性 (github / gitee, 经代理)",
+      "command": "curl -sI https://github.com/huggingface/transformers; curl -sI https://raw.githubusercontent.com/...; curl -s https://gitee.com/api/v5/search/repositories?q=transformers",
+      "result": "经代理 http://172.16.0.4:3928: github 与 raw.githubusercontent.com 均 HTTP/2 200; gitee API 返回 [] (空)。无代理时 DNS 失败。",
+      "conclusion": "纠正简报假设: 经代理 github 可达, '从源码装 transformers' 路径物理可达; gitee 无 transformers 镜像。网络不再是绝对阻断, 阻断在 serving 栈与单卡显存/配方。"
+    }
+  ],
+  "blocker_confirmed": true,
+  "summary": "B02 当前栈单卡阻断坐实, 但成因需分层: (1) transformers 版本层已可解除 — 镜像有 5.26.0/5.27.1 且 5.27.1 wheel 含 qwen4_moe, 现 pydeps5 5.20.2 的 KeyError 'qwen4_moe' 是现装版本问题而非供给问题; (2) serving 层仍是硬阻断 — vllm 0.9.1 全包无 qwen4, vllm-ascend 0.9.1 无 Qwen4 后端, 镜像最新 0.35.0/0.30.0.post2 未验证; (3) 单卡层 — bf16 106G 无量化配置, 官方配方仅 TP2。结论: 不是'依赖不存在', 而是'需新建隔离环境 + 支持 Qwen4 的新版 serving 栈 + 量化权重 + TP1 验证', 均需占 NPU, 本次未执行。"
+}

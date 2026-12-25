@@ -1,0 +1,186 @@
+{
+  "mode": "tp2",
+  "seq": 8192,
+  "decode_steps": 32,
+  "repeat": 0,
+  "ttft_ms": 442.17,
+  "tpot_ms": 84.184,
+  "decode_total_ms": 2693.9,
+  "wall_prefill_s": 0.4422,
+  "wall_total_s": 12.3178,
+  "comm": {
+    "prefill_allreduce_ms": 3.7188982940278947,
+    "decode_allreduce_ms": 0.1310653518885374
+  },
+  "mem": {
+    "allocated_gb": 9.393,
+    "reserved_gb": 12.938,
+    "max_allocated_gb": 9.836,
+    "max_reserved_gb": 12.938,
+    "peak_alloc_gb": 9.836,
+    "peak_reserved_gb": 12.938
+  },
+  "trace": {
+    "by_cat_ms": {
+      "other": 5569.45,
+      "norm": 114.7,
+      "matmul": 377.74,
+      "elem": 185.88,
+      "fa": 184.37,
+      "comm": 1801.9
+    },
+    "total_device_ms": 8234.04,
+    "top_kernels": [
+      [
+        "other",
+        "Communication",
+        1454.71,
+        2376
+      ],
+      [
+        "other",
+        "Communication(Not Overlapped)",
+        1454.71,
+        2376
+      ],
+      [
+        "other",
+        "Notify Wait",
+        1303.07,
+        4896
+      ],
+      [
+        "other",
+        "Free",
+        1016.1,
+        21761
+      ],
+      [
+        "comm",
+        "Dequeue@HcclAllreduce",
+        347.18,
+        2376
+      ],
+      [
+        "matmul",
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        266.98,
+        4749
+      ],
+      [
+        "other",
+        "SDMA",
+        130.09,
+        9648
+      ],
+      [
+        "fa",
+        "Dequeue@aclnnIncreFlashAttentionV4",
+        123.87,
+        1152
+      ],
+      [
+        "other",
+        "Dequeue@record_event",
+        108.04,
+        7164
+      ],
+      [
+        "elem",
+        "Dequeue@aclnnInplaceCopy",
+        81.5,
+        2412
+      ],
+      [
+        "matmul",
+        "Dequeue@aclnnMatmul",
+        62.33,
+        4785
+      ],
+      [
+        "matmul",
+        "aclnnMatmul_MatMulV3Common_MatMulV3",
+        48.43,
+        36
+      ],
+      [
+        "norm",
+        "Dequeue@aclnnAddRmsNorm",
+        47.57,
+        2343
+      ],
+      [
+        "other",
+        "aclnnContiguous_SliceAiCore_Slice",
+        43.07,
+        2376
+      ],
+      [
+        "fa",
+        "IncreFlashAttention",
+        41.43,
+        1152
+      ],
+      [
+        "norm",
+        "Dequeue@aclnnRmsNorm",
+        34.14,
+        2442
+      ],
+      [
+        "other",
+        "Dequeue@wait_event",
+        33.44,
+        4788
+      ],
+      [
+        "elem",
+        "aclnnInplaceCopy_ViewCopyAiCore_ViewCopy",
+        29.31,
+        2376
+      ],
+      [
+        "elem",
+        "Dequeue@aclnnRotaryPositionEmbedding",
+        28.41,
+        2376
+      ],
+      [
+        "comm",
+        "hcom_allReduce__495_0_1",
+        27.41,
+        1
+      ],
+      [
+        "other",
+        "Dequeue@destroy_event",
+        19.68,
+        4664
+      ],
+      [
+        "elem",
+        "RotaryPositionEmbedding",
+        18.87,
+        2376
+      ],
+      [
+        "fa",
+        "aclnnFlashAttentionScore_FlashAttentionScore_FlashAttentionScore",
+        17.72,
+        36
+      ],
+      [
+        "norm",
+        "RmsNorm",
+        16.78,
+        2442
+      ],
+      [
+        "norm",
+        "AddRmsNorm",
+        16.21,
+        2343
+      ]
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+W1222 05:06:27.870000 281473474179104 torch/distributed/run.py:779] 
+W1222 05:06:27.870000 281473474179104 torch/distributed/run.py:779] *****************************************
+W1222 05:06:27.870000 281473474179104 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:06:27.870000 281473474179104 torch/distributed/run.py:779] *****************************************
+[2026-12-22 05:06:35,423] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[2026-12-22 05:06:35,423] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Model Params: 25.83M
+Trainable Params: 25.830M
+[rank0]:[W1222 05:06:48.516493968 compiler_depend.ts:103] Warning: Non finite check and unscale on NPU device! (function operator())
+Epoch:[1/1](255/256), loss: 7.2835, logits_loss: 7.2835, aux_loss: 0.0000, lr: 0.00005002, epoch_time: 0.0min

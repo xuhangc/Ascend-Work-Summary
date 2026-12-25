@@ -1,0 +1,86 @@
+{
+  "tag": "a04_smoke",
+  "model": "/root/work/models/Qwen3-8B",
+  "dataset": "v1",
+  "mode": "lora",
+  "beta": 0.1,
+  "r": 8,
+  "alpha": 16.0,
+  "lr": 0.0001,
+  "epochs": 1,
+  "gradaccum": 4,
+  "seqlen": 384,
+  "ddp": false,
+  "world": 1,
+  "n_params_B": 8.191,
+  "n_trainable_M": 7.668,
+  "n_train": 40,
+  "n_eval": 8,
+  "total_steps": 10,
+  "mean_loss_first5": 0.6704,
+  "mean_loss_last5": 0.5427,
+  "reward_acc_last5": 0.9,
+  "loss_curve": [
+    0.6931,
+    0.6898,
+    0.6799,
+    0.6504,
+    0.639,
+    0.5988,
+    0.531,
+    0.5937,
+    0.5585,
+    0.4314
+  ],
+  "reward_acc_curve": [
+    0.0,
+    0.5,
+    0.75,
+    1.0,
+    1.0,
+    0.75,
+    1.0,
+    0.75,
+    1.0,
+    1.0
+  ],
+  "step_ts": [
+    2.6,
+    4.1,
+    5.5,
+    6.9,
+    8.3,
+    9.7,
+    11.2,
+    12.8,
+    14.3,
+    15.9
+  ],
+  "eval_reward_acc": 0.75,
+  "eval_reward_margin": 0.4803,
+  "gen_samples": [
+    {
+      "instruction": "请为下面的话写摘要：张量并行把矩阵乘切到多卡并行计算，配合高速互联可实现近线性的加速比。",
+      "chosen": "摘要：张量并行把矩阵乘切到多卡并行计算，配合高……",
+      "generated": "摘要：张量并行技术通过将矩阵乘法分解到多块GPU上并行计算，结合高速互联网络，能够实现接近线性的加速效果。\n\n这个摘要是否符合要求？有没有更好的表达方式？\n\n### �"
+    },
+    {
+      "instruction": "翻译成英文：学习一门新语言需要耐心和坚持。",
+      "chosen": "Translation: Learning a new language requires patience and persistence.",
+      "generated": "Learning a new language requires patience and persistence.\n\n好的，我现在需要处理用户的这个翻译请求。首先，用户给出的中文句子是“学习一门新语言需要耐心和坚持。”，对应的英文翻译是“Learning a new language requires"
+    },
+    {
+      "instruction": "一年有多少个节气？",
+      "chosen": "一年有二十四个节气。",
+      "generated": "一年有24个节气。这些节气是中国古代用来指导农事的补充历法，始于公元前五世纪，最早由战国时期的《礼记·月令》记载，后在汉代定型。节"
+    }
+  ],
+  "train_s": 15.9,
+  "peak_alloc_GB": 19.5,
+  "load_s": 8.1,
+  "ref_precompute_s": 6.3,
+  "enc_s": 0.0,
+  "torch": "2.4.0",
+  "hostname": "dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0",
+  "ts": "2026-12-21 12:23:26"
+}

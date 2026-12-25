@@ -1,0 +1,5 @@
+gating outputs: [(256, 2), (256, 2), (256, 2)]
+gating match: vals max|d|=0.3855 idx match=1.000
+[W1219 12:50:44.542299514 compiler_depend.ts:28] Warning: The oprator of MoeInitRouting will be removed from Pytorch and switch to AscendSpeed after 630. (function operator())
+init_routing ok: x_perm (8, 512) offsets [0, 0, 0, 0, 0, 0, 0, 0, 0]
+grouped_matmul FAILED: RuntimeError('call aclnnGroupedMatmul failed, detail:EZ1001: [PID: 321136] 2026-12-19-12:50:45.058.337 Dim 0 value of Weight[0] 256 should be equal with dim 1 value of x[0] 512.\n        TraceBack (most recent call last):\n        k dim value of x an

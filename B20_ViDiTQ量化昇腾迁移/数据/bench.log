@@ -1,0 +1,9 @@
+
+=== B20 ViDiT-Q W8A8 Ascend migration — summary ===
+mode         e2e_cos  e2e_relL2  weight_MB  peak_HBM_GB   lat_ms
+bf16        1.000000   0.000000      12.61        0.039     1.64
+fake        0.999989   0.004784      52.48        0.090     4.11
+real        0.999989   0.004788      46.23        0.096     3.44
+real-noRot  0.999991   0.004342      46.23        0.096     3.13
+
+params=6.305M  device=npu:0  JSON -> /root/work/results_b20/b20_metrics.json

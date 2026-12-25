@@ -1,0 +1,27 @@
+Saved /tmp/b02probe/transformers-5.26.0-py3-none-any.whl
+Successfully downloaded transformers
+     1806  2026-12-04 02:06   transformers/models/qwen4/__init__.py
+    11004  2026-12-04 02:06   transformers/models/qwen4/configuration_qwen4.py
+   102073  2026-12-04 02:06   transformers/models/qwen4/modeling_qwen4.py
+    15607  2026-12-04 02:06   transformers/models/qwen4/modular_qwen4.py
+     1818  2026-12-04 02:06   transformers/models/qwen4_exp/__init__.py
+    15973  2026-12-04 02:06   transformers/models/qwen4_exp/configuration_qwen4_exp.py
+   129662  2026-12-04 02:06   transformers/models/qwen4_exp/modeling_qwen4_exp.py
+    53855  2026-12-04 02:06   transformers/models/qwen4_exp/modular_qwen4_exp.py
+     1818  2026-12-04 02:06   transformers/models/qwen4_moe/__init__.py
+    16872  2026-12-04 02:06   transformers/models/qwen4_moe/configuration_qwen4_moe.py
+   128521  2026-12-04 02:06   transformers/models/qwen4_moe/modeling_qwen4_moe.py
+     7821  2026-12-04 02:06   transformers/models/qwen4_moe/modular_qwen4_moe.py
+=== 5.27.1 qwen4_moe registration ===
+2:#           This file was automatically generated from src/transformers/models/qwen4_moe/modular_qwen4_moe.py.
+5:#                          modular_qwen4_moe.py file directly. One of our CI enforces this.
+70:from .configuration_qwen4_moe import Qwen4MoeConfig, Qwen4MoeTextConfig, Qwen4MoeVisionConfig
+2588:class Qwen4MoeForConditionalGeneration(Qwen4MoePreTrainedModel, GenerationMixin):
+2655:        >>> from transformers import AutoProcessor, Qwen4MoeForConditionalGeneration
+2659:        >>> model = Qwen4MoeForConditionalGeneration.from_pretrained(checkpoint, device_map="auto")
+2767:    "Qwen4MoeForConditionalGeneration",
+84:    model_type = "qwen4_moe_text"
+291:    model_type = "qwen4_moe_vision"
+329:    model_type = "qwen4_moe"
+346:        if isinstance(self.vision_config, dict) and self.vision_config.get("model_type") == "qwen4_moe":
+348:            self.vision_config["model_type"] = "qwen4_moe_vision"

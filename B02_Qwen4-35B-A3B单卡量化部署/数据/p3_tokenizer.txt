@@ -1,0 +1,4 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+<class 'transformers_modules.Qwen4_hyphen_35B_hyphen_A3B.b4e0c0fc9dd04094.tokenization_qwen4.Qwen4Tokenizer'>
+[14556, 1167, 16451, 19]

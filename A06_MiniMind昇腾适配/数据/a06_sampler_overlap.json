@@ -1,0 +1,49 @@
+{
+  "dataset_len": 4096,
+  "rank0_first_batch_indices": [
+    2732,
+    3111,
+    155,
+    2423,
+    2441,
+    2475,
+    2724,
+    3456
+  ],
+  "rank1_first_batch_indices": [
+    1810,
+    2738,
+    2864,
+    2918,
+    3201,
+    3147,
+    4072,
+    1825
+  ],
+  "rank0_second_batch_indices": [
+    1192,
+    1136,
+    1614,
+    1419,
+    2192,
+    2235,
+    1645,
+    9
+  ],
+  "rank1_second_batch_indices": [
+    1617,
+    1498,
+    1465,
+    2495,
+    3963,
+    1875,
+    873,
+    2443
+  ],
+  "intersection_first_batch": [],
+  "intersection_first_two_batches": [],
+  "union_first_batch_size": 16,
+  "NO_OVERLAP_first_batch": true,
+  "NO_OVERLAP_two_batches": true,
+  "FULL_COVERAGE": false
+}

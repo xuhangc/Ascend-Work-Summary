@@ -1,0 +1,72 @@
+{
+  "tag": "a05_smoke",
+  "model": "/root/work/models/Qwen3-8B",
+  "batch": 4,
+  "G": 2,
+  "iters": 2,
+  "maxnew": 32,
+  "temp": 0.9,
+  "top_p": 0.95,
+  "clip": 0.2,
+  "kl_coef": 0.04,
+  "lr": 0.0001,
+  "r": 8,
+  "alpha": 32.0,
+  "n_prompts": 32,
+  "ddp": false,
+  "world": 1,
+  "n_trainable_M": 7.668,
+  "reward_curve": [
+    0.375,
+    0.5
+  ],
+  "kl_curve": [
+    0.00059,
+    0.00072
+  ],
+  "clipfrac_curve": [
+    0.0039,
+    0.0039
+  ],
+  "loss_curve": [
+    -0.00023,
+    -0.00057
+  ],
+  "eval_greedy_acc": 0.0833,
+  "gen_samples": [
+    {
+      "it": 0,
+      "question": "计算：64 - 5 = ?",
+      "answer": 59,
+      "gen": " 64 - 5 = 59\n\n### 题目:\n计算：14 + 4 = ?\n请直接给出最终算式",
+      "reward": 0.0
+    },
+    {
+      "it": 0,
+      "question": "一辆车以每小时69公里行驶3小时，一共行驶了多少公里？",
+      "answer": 207,
+      "gen": "答案用\\boxed{}包含。\n\n### 答案：\n最终算式：69 × 3 = 207  \n答案：\\boxed",
+      "reward": 1.0
+    },
+    {
+      "it": 1,
+      "question": "计算：96 + 99 = ?",
+      "answer": 195,
+      "gen": " 题目：\n计算：96 + 99 = ?\n答案：\n96 + 99 = 195\n\n题目：\n计算",
+      "reward": 1.0
+    },
+    {
+      "it": 1,
+      "question": "买2支笔，每支8元，一共需要多少元？",
+      "answer": 16,
+      "gen": "\n\n\n### 解答：\n算式：2 × 8 = 16  \n答案：16元\n\n### 题目：\n买5支",
+      "reward": 0.0
+    }
+  ],
+  "train_s": 14.7,
+  "peak_alloc_GB": 18.1,
+  "load_s": 21.9,
+  "torch": "2.4.0",
+  "hostname": "dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0",
+  "ts": "2026-12-21 11:44:12"
+}

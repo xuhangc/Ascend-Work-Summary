@@ -1,0 +1,3 @@
+Successfully downloaded transformers
+5.25.1 qwen4 dirs:
+transformers/models/qwen4_exp

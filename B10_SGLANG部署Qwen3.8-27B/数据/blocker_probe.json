@@ -1,0 +1,38 @@
+{
+  "probe_date": "2026-12-24",
+  "task": "B10",
+  "probes": [
+    {
+      "item": "Qwen3.8-27B config 架构与版本标注",
+      "command": "python3 json.load /root/work/models/Qwen3.8-27B/config.json (top + text_config)",
+      "result": "model_type=qwen3_5; architectures=[Qwen3_5ForConditionalGeneration]; text_config.model_type=qwen3_5_text; transformers_version=5.8.0.dev0; dtype=bfloat16; num_hidden_layers=64; hidden_size=5120; max_position_embeddings=262144; 无 quantization_config (bf16 原始权重, 磁盘 52G)。",
+      "conclusion": "模型为 qwen3_5 架构, config 标注 transformers 5.8.0.dev0; 模型文件完整, 模型侧非阻断。"
+    },
+    {
+      "item": "AutoConfig 加载 Qwen3.8 (config-only, CPU, 未上 NPU) — 检验'需 tf 5.x'是否已满足",
+      "command": "TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/root/work/pydeps5 python3 -c \"from transformers import AutoConfig; c=AutoConfig.from_pretrained('/root/work/models/Qwen3.8-27B'); print('OK', c.model_type)\"",
+      "result": "OK qwen3_5 (pydeps5 transformers 5.20.2; 仅提示 PyTorch >= 2.6 required / 系统 torch 2.1.0, config-only 不受影响)。pydeps5 transformers/models/ 含 qwen3_5 / qwen3_5_moe 目录。",
+      "conclusion": "纠正简报表述: Qwen3.8 config 在现装 5.20.2 上已可解析, '需 transformers 5.x' 已被满足; B10 阻断不在模型/transformers 层, 在框架层。"
+    },
+    {
+      "item": "sglang-ascend 镜像可用性 (带代理)",
+      "command": "/root/work/venv_vllm/bin/pip index versions sglang-ascend; curl -s https://mirrors.aliyun.com/pypi/simple/sglang-ascend/",
+      "result": "pip: ERROR: No matching distribution found for sglang-ascend。aliyun simple 页返回 Ali-OSM 落地页 HTML (非包索引列表)。无代理时 pip 报 NameResolutionError (DNS 临时故障)。",
+      "conclusion": "sglang-ascend 在 aliyun/tuna 镜像无任何分发, 无法 pip 安装; 与 B10 数据/b10_sglang_probe.log 一致, 独立复现。"
+    },
+    {
+      "item": "上游 sglang 可用性与已装状态",
+      "command": "/root/work/venv_vllm/bin/pip index versions sglang; /root/work/venv_vllm/bin/python -c 'import sglang'; python3 -c 'import sglang'",
+      "result": "pip index: sglang 最新 1.0.1 (列表含 0.5.x 等)。import: venv_vllm 与系统 python3 均 ModuleNotFoundError: No module named 'sglang'。",
+      "conclusion": "上游 sglang 1.0.1 镜像可得但本地未安装且面向 CUDA, 无昇腾构建; 即使安装也无法在 910B2 serve。B10 的 SGLANG 部署路径不存在。"
+    },
+    {
+      "item": "换框架兜底: vllm 0.9.1 是否支持 qwen3_5",
+      "command": "grep -ril qwen3_5 /root/work/venv_vllm/.../vllm/; ls .../vllm/model_executor/models/ | grep -i qwen",
+      "result": "grep qwen3_5 全包零命中; 模型目录止于 qwen3_moe; venv: tf 4.51.3, torch 2.5.1, vllm 0.9.1。镜像 vllm-ascend 最新 0.30.0.post2 未验证 qwen3_5 支持。",
+      "conclusion": "换 vllm-ascend 0.9.1 兜底同样不成立; 换新版属重新立项 (压测工具/基线口径随框架变), 不在本任务内。"
+    }
+  ],
+  "blocker_confirmed": true,
+  "summary": "B10 双重阻断坐实, 但第二重需精确表述: (1) 框架阻断 — sglang-ascend 在镜像 NOT-FOUND (pip index + aliyun simple 页双证), 上游 sglang 1.0.1 未安装且为 CUDA 实现, 910B2 上无 SGLANG 可用; (2) 模型侧已排除 — Qwen3.8 config 在现装 transformers 5.20.2 上 AutoConfig 成功 (OK qwen3_5), 52G bf16 权重完整, '需 tf 5.x' 已满足, 故阻断纯在框架层。另: 双卡 TP2 按指示放弃, 任务书双卡形态亦需重新定义。本次未安装 sglang, 未部署, 未测 TPOT。"
+}

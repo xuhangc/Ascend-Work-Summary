@@ -1,0 +1,18 @@
+[2026-12-22 04:58:58,498] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Model Params: 25.83M
+Trainable Params: 25.830M
+Downloading data files:   0%|          | 0/1 [00:00<?, ?it/s]Downloading data files: 100%|██████████| 1/1 [00:00<00:00, 5242.88it/s]
+Extracting data files:   0%|          | 0/1 [00:00<?, ?it/s]Extracting data files: 100%|██████████| 1/1 [00:00<00:00, 151.15it/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4096 examples [00:00, 224623.37 examples/s]
+[W1222 04:59:11.166855138 compiler_depend.ts:103] Warning: Non finite check and unscale on NPU device! (function operator())
+Epoch:[1/1](50/512), loss: 7.5913, logits_loss: 7.5913, aux_loss: 0.0000, lr: 0.00048949, epoch_time: 0.0min
+Epoch:[1/1](100/512), loss: 7.1930, logits_loss: 7.1930, aux_loss: 0.0000, lr: 0.00045896, epoch_time: 0.0min
+Epoch:[1/1](150/512), loss: 7.1708, logits_loss: 7.1708, aux_loss: 0.0000, lr: 0.00041124, epoch_time: 0.0min
+Epoch:[1/1](200/512), loss: 7.1871, logits_loss: 7.1871, aux_loss: 0.0000, lr: 0.00035080, epoch_time: 0.0min
+Epoch:[1/1](250/512), loss: 7.2653, logits_loss: 7.2653, aux_loss: 0.0000, lr: 0.00028328, epoch_time: 0.0min
+Epoch:[1/1](300/512), loss: 7.0382, logits_loss: 7.0382, aux_loss: 0.0000, lr: 0.00021499, epoch_time: 0.0min
+Epoch:[1/1](350/512), loss: 6.9724, logits_loss: 6.9724, aux_loss: 0.0000, lr: 0.00015230, epoch_time: 0.0min
+Epoch:[1/1](400/512), loss: 7.0395, logits_loss: 7.0395, aux_loss: 0.0000, lr: 0.00010107, epoch_time: 0.0min
+Epoch:[1/1](450/512), loss: 6.8730, logits_loss: 6.8730, aux_loss: 0.0000, lr: 0.00006609, epoch_time: 0.0min
+Epoch:[1/1](500/512), loss: 6.7902, logits_loss: 6.7902, aux_loss: 0.0000, lr: 0.00005061, epoch_time: 0.0min
+Epoch:[1/1](511/512), loss: 6.9188, logits_loss: 6.9188, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min

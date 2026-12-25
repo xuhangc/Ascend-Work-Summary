@@ -1,0 +1,171 @@
+{
+  "config": {
+    "out": "/root/work/results_b20",
+    "C": 512,
+    "heads": 8,
+    "ffn": 4,
+    "blocks": 2,
+    "seq": 192,
+    "batch": 2,
+    "alpha": 0.5,
+    "iters": 10,
+    "seed": 42
+  },
+  "device": "npu:0",
+  "model": {
+    "params_M": 6.305
+  },
+  "modes": {
+    "bf16": {
+      "e2e_cos": 1.0,
+      "e2e_rel_l2": 0.0,
+      "weight_MB": 12.61,
+      "peak_hbm_GB": 0.039,
+      "latency_ms": 1.64,
+      "per_layer": {}
+    },
+    "fake": {
+      "e2e_cos": 0.999989,
+      "e2e_rel_l2": 0.004784,
+      "weight_MB": 52.48,
+      "peak_hbm_GB": 0.09,
+      "latency_ms": 4.11,
+      "per_layer": {
+        "blocks.0.qkv": {
+          "cos": 0.999966,
+          "rel_l2": 0.008234
+        },
+        "blocks.0.outp": {
+          "cos": 0.999962,
+          "rel_l2": 0.00873
+        },
+        "blocks.0.fc1": {
+          "cos": 0.999966,
+          "rel_l2": 0.008241
+        },
+        "blocks.0.fc2": {
+          "cos": 0.999362,
+          "rel_l2": 0.035734
+        },
+        "blocks.1.qkv": {
+          "cos": 0.999966,
+          "rel_l2": 0.008287
+        },
+        "blocks.1.outp": {
+          "cos": 0.999965,
+          "rel_l2": 0.008383
+        },
+        "blocks.1.fc1": {
+          "cos": 0.999966,
+          "rel_l2": 0.008287
+        },
+        "blocks.1.fc2": {
+          "cos": 0.999349,
+          "rel_l2": 0.036084
+        }
+      }
+    },
+    "real": {
+      "e2e_cos": 0.999989,
+      "e2e_rel_l2": 0.004788,
+      "weight_MB": 46.23,
+      "peak_hbm_GB": 0.096,
+      "latency_ms": 3.44,
+      "per_layer": {
+        "blocks.0.qkv": {
+          "cos": 0.999964,
+          "rel_l2": 0.00851
+        },
+        "blocks.0.outp": {
+          "cos": 0.999961,
+          "rel_l2": 0.008879
+        },
+        "blocks.0.fc1": {
+          "cos": 0.999964,
+          "rel_l2": 0.008534
+        },
+        "blocks.0.fc2": {
+          "cos": 0.999362,
+          "rel_l2": 0.035741
+        },
+        "blocks.1.qkv": {
+          "cos": 0.999963,
+          "rel_l2": 0.008562
+        },
+        "blocks.1.outp": {
+          "cos": 0.999964,
+          "rel_l2": 0.008508
+        },
+        "blocks.1.fc1": {
+          "cos": 0.999963,
+          "rel_l2": 0.00858
+        },
+        "blocks.1.fc2": {
+          "cos": 0.999349,
+          "rel_l2": 0.036085
+        }
+      },
+      "int8_weight_MB": 6.29,
+      "rotation_MB": 39.85
+    }
+  },
+  "ablation": {
+    "rotation_off": {
+      "e2e_cos": 0.999991,
+      "e2e_rel_l2": 0.004342,
+      "weight_MB": 46.23,
+      "peak_hbm_GB": 0.096,
+      "latency_ms": 3.13
+    }
+  },
+  "rotation_analysis": {
+    "blocks.0.qkv": {
+      "before": {
+        "chan_max_over_median": 6.052,
+        "chan_max_p99_over_p50": 5.333,
+        "kurtosis_excess": 7.588,
+        "global_max_abs": 9.125
+      },
+      "after": {
+        "chan_max_over_median": 1.37,
+        "chan_max_p99_over_p50": 1.28,
+        "kurtosis_excess": -0.028,
+        "global_max_abs": 0.436
+      }
+    },
+    "blocks.0.fc1": {
+      "before": {
+        "chan_max_over_median": 6.021,
+        "chan_max_p99_over_p50": 5.329,
+        "kurtosis_excess": 7.584,
+        "global_max_abs": 9.125
+      },
+      "after": {
+        "chan_max_over_median": 1.37,
+        "chan_max_p99_over_p50": 1.286,
+        "kurtosis_excess": -0.027,
+        "global_max_abs": 0.437
+      }
+    },
+    "blocks.1.fc2": {
+      "before": {
+        "chan_max_over_median": 1.784,
+        "chan_max_p99_over_p50": 1.431,
+        "kurtosis_excess": 3.113,
+        "global_max_abs": 2.844
+      },
+      "after": {
+        "chan_max_over_median": 6.161,
+        "chan_max_p99_over_p50": 1.353,
+        "kurtosis_excess": 26.664,
+        "global_max_abs": 0.725
+      }
+    }
+  },
+  "notes": [
+    "Synthetic DiT stack (no external repo/weights): ViDiT-Q channel-balance + Hadamard-rotation W8A8 migrated to Ascend via npu_dynamic_quant + npu_quant_matmul (signatures verified on-device, pattern matches lab/model.py validated in B14-B18).",
+    "fake = software quant simulation (error reference, FP matmul); real = true int8 Ascend kernels. fp weights offloaded to CPU for fake/real so HBM comparison is fair.",
+    "Dense rotation buffer [C_in,C_in] fp32 dominates NPU-resident bytes at this scale; production ViDiT-Q uses a fast Hadamard transform (O(C log C), sign-only storage) — dense-H storage is the memory bottleneck to fix (see B19 FHT).",
+    "Calibration activations captured from the bf16 reference forward (calib input has per-channel log-uniform imbalance 0.2x-8x); e2e error measured on a disjoint test input (seed 999)."
+  ]
+}

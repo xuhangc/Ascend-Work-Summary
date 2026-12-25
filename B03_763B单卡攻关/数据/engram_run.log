@@ -1,0 +1,84 @@
+[run_dsv41 23:28:06] config: 40 layers, dim=5120, experts=384 top-6, engram=True, mode=stream
+[run_dsv41 23:28:10] tokenizer loaded: vocab=129280
+[run_dsv41 23:28:11] manifest: 143499 tensors
+[run_dsv41 23:28:11] loaded model-00001-of-00048.conv.safetensors (1/48): resident=7 int8=0 engram=0
+[run_dsv41 23:28:12] loaded model-00002-of-00048.conv.safetensors (2/48): resident=11 int8=0 engram=0
+/root/work/ascend-lab/b03/run_dsv41.py:77: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  t = torch.from_numpy(arr)  # uint8, shares the mmap, no copy
+[run_dsv41 23:28:26] loaded model-00003-of-00048.conv.safetensors (3/48): resident=37 int8=1156 engram=0
+[run_dsv41 23:28:39] loaded model-00004-of-00048.conv.safetensors (4/48): resident=63 int8=2312 engram=0
+[run_dsv41 23:28:39]   model-00005-of-00048.conv.safetensors: 1500/3507 tensors
+[run_dsv41 23:28:40]   model-00005-of-00048.conv.safetensors: 2000/3507 tensors
+[run_dsv41 23:28:41]   model-00005-of-00048.conv.safetensors: 2500/3507 tensors
+[run_dsv41 23:28:42]   model-00005-of-00048.conv.safetensors: 3000/3507 tensors
+[run_dsv41 23:28:42]   model-00005-of-00048.conv.safetensors: 3500/3507 tensors
+[run_dsv41 23:28:42] loaded model-00005-of-00048.conv.safetensors (5/48): resident=95 int8=3469 engram=0
+[run_dsv41 23:28:46] loaded model-00006-of-00048.conv.safetensors (6/48): resident=121 int8=4625 engram=0
+[run_dsv41 23:28:50] loaded model-00007-of-00048.conv.safetensors (7/48): resident=147 int8=5781 engram=0
+[run_dsv41 23:28:53] loaded model-00008-of-00048.conv.safetensors (8/48): resident=173 int8=6937 engram=0
+[run_dsv41 23:28:57] loaded model-00009-of-00048.conv.safetensors (9/48): resident=199 int8=8093 engram=0
+[run_dsv41 23:29:01] loaded model-00010-of-00048.conv.safetensors (10/48): resident=225 int8=9249 engram=0
+[run_dsv41 23:29:02]   model-00011-of-00048.conv.safetensors: 1500/3507 tensors
+[run_dsv41 23:29:03]   model-00011-of-00048.conv.safetensors: 2000/3507 tensors
+[run_dsv41 23:29:03]   model-00011-of-00048.conv.safetensors: 2500/3507 tensors
+[run_dsv41 23:29:04]   model-00011-of-00048.conv.safetensors: 3000/3507 tensors
+[run_dsv41 23:29:05]   model-00011-of-00048.conv.safetensors: 3500/3507 tensors
+[run_dsv41 23:29:05] loaded model-00011-of-00048.conv.safetensors (11/48): resident=257 int8=10406 engram=0
+[run_dsv41 23:29:09] loaded model-00012-of-00048.conv.safetensors (12/48): resident=283 int8=11562 engram=0
+[run_dsv41 23:29:12] loaded model-00013-of-00048.conv.safetensors (13/48): resident=309 int8=12718 engram=0
+[run_dsv41 23:29:16] loaded model-00014-of-00048.conv.safetensors (14/48): resident=335 int8=13874 engram=0
+[run_dsv41 23:29:20] loaded model-00015-of-00048.conv.safetensors (15/48): resident=361 int8=15030 engram=0
+[run_dsv41 23:29:24] loaded model-00016-of-00048.conv.safetensors (16/48): resident=387 int8=16186 engram=0
+[run_dsv41 23:29:24]   model-00017-of-00048.conv.safetensors: 1500/3507 tensors
+[run_dsv41 23:29:25]   model-00017-of-00048.conv.safetensors: 2000/3507 tensors
+[run_dsv41 23:29:26]   model-00017-of-00048.conv.safetensors: 2500/3507 tensors
+[run_dsv41 23:29:27]   model-00017-of-00048.conv.safetensors: 3000/3507 tensors
+[run_dsv41 23:29:27]   model-00017-of-00048.conv.safetensors: 3500/3507 tensors
+[run_dsv41 23:29:27] loaded model-00017-of-00048.conv.safetensors (17/48): resident=419 int8=17343 engram=0
+[run_dsv41 23:29:31] loaded model-00018-of-00048.conv.safetensors (18/48): resident=445 int8=18499 engram=0
+[run_dsv41 23:29:35] loaded model-00019-of-00048.conv.safetensors (19/48): resident=471 int8=19655 engram=0
+[run_dsv41 23:29:39] loaded model-00020-of-00048.conv.safetensors (20/48): resident=497 int8=20811 engram=0
+[run_dsv41 23:29:43] loaded model-00021-of-00048.conv.safetensors (21/48): resident=523 int8=21967 engram=0
+[run_dsv41 23:29:46] loaded model-00022-of-00048.conv.safetensors (22/48): resident=549 int8=23123 engram=0
+[run_dsv41 23:30:13] loaded model-00023-of-00048.conv.safetensors (23/48): resident=580 int8=24280 engram=0
+[run_dsv41 23:30:17] loaded model-00024-of-00048.conv.safetensors (24/48): resident=606 int8=25436 engram=0
+[run_dsv41 23:30:21] loaded model-00025-of-00048.conv.safetensors (25/48): resident=632 int8=26592 engram=0
+[run_dsv41 23:30:25] loaded model-00026-of-00048.conv.safetensors (26/48): resident=658 int8=27748 engram=0
+[run_dsv41 23:30:28] loaded model-00027-of-00048.conv.safetensors (27/48): resident=685 int8=28905 engram=0
+[run_dsv41 23:30:32] loaded model-00028-of-00048.conv.safetensors (28/48): resident=711 int8=30061 engram=0
+[run_dsv41 23:30:36] loaded model-00029-of-00048.conv.safetensors (29/48): resident=737 int8=31217 engram=0
+[run_dsv41 23:30:40] loaded model-00030-of-00048.conv.safetensors (30/48): resident=763 int8=32373 engram=0
+[run_dsv41 23:30:44] loaded model-00031-of-00048.conv.safetensors (31/48): resident=790 int8=33530 engram=0
+[run_dsv41 23:30:48] loaded model-00032-of-00048.conv.safetensors (32/48): resident=816 int8=34686 engram=0
+[run_dsv41 23:30:51] loaded model-00033-of-00048.conv.safetensors (33/48): resident=842 int8=35842 engram=0
+[run_dsv41 23:31:17] loaded model-00034-of-00048.conv.safetensors (34/48): resident=868 int8=36998 engram=0
+[run_dsv41 23:31:21] loaded model-00035-of-00048.conv.safetensors (35/48): resident=887 int8=38155 engram=0
+[run_dsv41 23:31:24] loaded model-00036-of-00048.conv.safetensors (36/48): resident=905 int8=39311 engram=0
+[run_dsv41 23:31:28] loaded model-00037-of-00048.conv.safetensors (37/48): resident=923 int8=40467 engram=0
+[run_dsv41 23:31:32] loaded model-00038-of-00048.conv.safetensors (38/48): resident=941 int8=41623 engram=0
+[run_dsv41 23:31:36] loaded model-00039-of-00048.conv.safetensors (39/48): resident=960 int8=42780 engram=0
+[run_dsv41 23:31:40] loaded model-00040-of-00048.conv.safetensors (40/48): resident=978 int8=43936 engram=0
+[run_dsv41 23:31:43] loaded model-00041-of-00048.conv.safetensors (41/48): resident=996 int8=45092 engram=0
+[run_dsv41 23:32:11] loaded model-00042-of-00048.conv.safetensors (42/48): resident=1014 int8=46248 engram=0
+[run_dsv41 23:32:12] loaded model-00043-of-00048.conv.safetensors (43/48): resident=1016 int8=46248 engram=0
+[run_dsv41 23:32:12]   model-00044-of-00048.conv.safetensors: 500/1189 tensors
+[run_dsv41 23:32:13]   model-00044-of-00048.conv.safetensors: 1000/1189 tensors
+[run_dsv41 23:32:13] loaded model-00044-of-00048.conv.safetensors (44/48): resident=1036 int8=46636 engram=0
+[run_dsv41 23:32:15] loaded model-00045-of-00048.conv.safetensors (45/48): resident=1054 int8=47024 engram=0
+[run_dsv41 23:32:16] loaded model-00046-of-00048.conv.safetensors (46/48): resident=1076 int8=47412 engram=0
+[run_dsv41 23:32:18] loaded model-00047-of-00048.conv.safetensors (47/48): resident=1078 int8=47413 engram=1
+[run_dsv41 23:32:20] loaded model-00048-of-00048.conv.safetensors (48/48): resident=1080 int8=47414 engram=2
+[run_dsv41 23:32:20] resident tensors: 1080, int8 streams: 47414, engram tables: 2
+[run_dsv41 23:32:43] model built
+[run_dsv41 23:32:44] engram hasher built
+[run_dsv41 23:32:45] prompt tokens: 10
+[W1219 23:32:48.125857409 compiler_depend.ts:51] Warning: CAUTION: The operator 'aten::copysign.out' is not currently supported on the NPU backend and will fall back to run on the CPU. This may have performance implications. (function npu_cpu_fallback)
+[run_dsv41 23:33:31] prefill done in 45.1s
+[run_dsv41 23:34:41]   decoded 8 tokens, last tpot=11080ms
+[run_dsv41 23:35:57]   decoded 16 tokens, last tpot=7693ms
+[run_dsv41 23:37:12]   decoded 24 tokens, last tpot=9463ms
+[run_dsv41 23:38:10] generated 32 tokens, prefill=45.1s, mean tpot=9010ms
+[run_dsv41 23:38:10] TEXT:
+你好呀！很高兴认识你！👋
+
+我是**DeepSeek**，由深度求索公司创造的AI助手。让我给你介绍一下我的“特长

@@ -1,0 +1,80 @@
+{
+  "ttft_ms": 147.97565899789333,
+  "tpot_ms": 113.93822255195118,
+  "runs": [
+    {
+      "ttft_s": 0.1387231859844178,
+      "tpot_s": 0.16161704089608975,
+      "phases_ms": {
+        "embed": 14.44,
+        "in_ln_first": 4.82,
+        "qkv_proj": 221.36,
+        "qk_norm_rope": 513.71,
+        "fa": 556.64,
+        "kv_write": 1.71,
+        "o_proj": 207.16,
+        "tp_allreduce_attn": 67.38,
+        "post_attn_add_ln": 217.35,
+        "mlp_gate_up": 287.14,
+        "mlp_act": 172.59,
+        "mlp_down": 585.18,
+        "tp_allreduce_mlp": 68.8,
+        "next_in_add_ln": 221.66,
+        "residual_mlp": 4.2,
+        "final_norm_lm_head": 32.67
+      }
+    },
+    {
+      "ttft_s": 0.14834569999948144,
+      "tpot_s": 0.11393822255195118,
+      "phases_ms": {
+        "embed": 4.23,
+        "in_ln_first": 5.85,
+        "qkv_proj": 216.32,
+        "qk_norm_rope": 496.71,
+        "fa": 524.06,
+        "kv_write": 1.67,
+        "o_proj": 204.11,
+        "tp_allreduce_attn": 65.4,
+        "post_attn_add_ln": 204.37,
+        "mlp_gate_up": 288.35,
+        "mlp_act": 160.63,
+        "mlp_down": 187.81,
+        "tp_allreduce_mlp": 65.02,
+        "next_in_add_ln": 202.52,
+        "residual_mlp": 3.88,
+        "final_norm_lm_head": 32.39
+      }
+    },
+    {
+      "ttft_s": 0.14797565899789333,
+      "tpot_s": 0.10304784731852124,
+      "phases_ms": {
+        "embed": 4.11,
+        "in_ln_first": 5.74,
+        "qkv_proj": 198.29,
+        "qk_norm_rope": 444.38,
+        "fa": 482.77,
+        "kv_write": 1.67,
+        "o_proj": 191.0,
+        "tp_allreduce_attn": 61.59,
+        "post_attn_add_ln": 186.97,
+        "mlp_gate_up": 283.75,
+        "mlp_act": 135.5,
+        "mlp_down": 183.96,
+        "tp_allreduce_mlp": 61.71,
+        "next_in_add_ln": 184.16,
+        "residual_mlp": 3.67,
+        "final_norm_lm_head": 31.9
+      }
+    }
+  ],
+  "mem": {
+    "allocated_gb": 15.552,
+    "reserved_gb": 22.643,
+    "max_allocated_gb": 15.891,
+    "max_reserved_gb": 22.643,
+    "peak_alloc_gb": 15.891,
+    "peak_reserved_gb": 22.643
+  }
+}

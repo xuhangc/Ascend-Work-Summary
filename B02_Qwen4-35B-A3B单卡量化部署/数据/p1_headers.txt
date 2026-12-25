@@ -1,0 +1,131 @@
+total_tensors_from_headers: 1466
+dtype_counts_all: {'BF16': 1463, 'I64': 3}
+total_params: 56823261843 (56.82B)
+calc_bytes: 113646523896
+--- embed/lm_head ---
+  lm_head.weight  BF16 [248320, 2048]
+  model.language_model.embed_tokens.weight  BF16 [248320, 2048]
+--- experts fused (layers 0,3) ---
+  model.language_model.layers.0.mlp.experts.down_proj  BF16 [256, 2048, 512]
+  model.language_model.layers.0.mlp.experts.gate_up_proj  BF16 [256, 1024, 2048]
+  model.language_model.layers.3.mlp.experts.down_proj  BF16 [256, 2048, 512]
+  model.language_model.layers.3.mlp.experts.gate_up_proj  BF16 [256, 1024, 2048]
+  mtp.layers.0.mlp.experts.down_proj  BF16 [256, 2048, 512]
+  mtp.layers.0.mlp.experts.gate_up_proj  BF16 [256, 1024, 2048]
+--- full-attn layers.3 self_attn ---
+  model.language_model.layers.3.self_attn.k_norm.weight  BF16 [256]
+  model.language_model.layers.3.self_attn.k_proj.weight  BF16 [512, 2048]
+  model.language_model.layers.3.self_attn.o_proj.weight  BF16 [2048, 4096]
+  model.language_model.layers.3.self_attn.q_norm.weight  BF16 [256]
+  model.language_model.layers.3.self_attn.q_proj.weight  BF16 [8192, 2048]
+  model.language_model.layers.3.self_attn.v_proj.weight  BF16 [512, 2048]
+--- indexer ---
+  model.language_model.layers.3.self_attn.indexer.index_qk_proj.weight  BF16 [640, 2048]
+  model.language_model.layers.3.self_attn.indexer.k_layernorm.weight  BF16 [128]
+  model.language_model.layers.3.self_attn.indexer.q_layernorm.weight  BF16 [128]
+--- linear_attn layer0 ---
+  model.language_model.layers.0.linear_attn.A_log  BF16 [32]
+  model.language_model.layers.0.linear_attn.conv1d.weight  BF16 [8192, 1, 4]
+  model.language_model.layers.0.linear_attn.dt_bias  BF16 [32]
+  model.language_model.layers.0.linear_attn.in_proj_a.weight  BF16 [32, 2048]
+  model.language_model.layers.0.linear_attn.in_proj_b.weight  BF16 [32, 2048]
+  model.language_model.layers.0.linear_attn.in_proj_qkv.weight  BF16 [8192, 2048]
+  model.language_model.layers.0.linear_attn.in_proj_z.weight  BF16 [4096, 2048]
+  model.language_model.layers.0.linear_attn.norm.weight  BF16 [128]
+  model.language_model.layers.0.linear_attn.out_proj.weight  BF16 [2048, 4096]
+--- shared expert + gate layer0 ---
+  model.language_model.layers.0.mlp.gate.weight  BF16 [256, 2048]
+  model.language_model.layers.0.mlp.shared_expert.down_proj.weight  BF16 [2048, 512]
+  model.language_model.layers.0.mlp.shared_expert.gate_proj.weight  BF16 [512, 2048]
+  model.language_model.layers.0.mlp.shared_expert.up_proj.weight  BF16 [512, 2048]
+  model.language_model.layers.0.mlp.shared_expert_gate.weight  BF16 [1, 2048]
+  mtp.layers.0.mlp.gate.weight  BF16 [256, 2048]
+  mtp.layers.0.mlp.shared_expert.down_proj.weight  BF16 [2048, 512]
+  mtp.layers.0.mlp.shared_expert.gate_proj.weight  BF16 [512, 2048]
+  mtp.layers.0.mlp.shared_expert.up_proj.weight  BF16 [512, 2048]
+  mtp.layers.0.mlp.shared_expert_gate.weight  BF16 [1, 2048]
+--- hyper_connection layer0 ---
+  model.language_model.layers.0.attn_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  model.language_model.layers.0.attn_hyper_connection.hc_norm.weight  BF16 [8192]
+  model.language_model.layers.0.attn_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  model.language_model.layers.0.attn_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+  model.language_model.layers.0.mlp_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  model.language_model.layers.0.mlp_hyper_connection.hc_norm.weight  BF16 [8192]
+  model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+  mtp.layers.0.attn_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  mtp.layers.0.attn_hyper_connection.hc_norm.weight  BF16 [8192]
+  mtp.layers.0.attn_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  mtp.layers.0.attn_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+  mtp.layers.0.mlp_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  mtp.layers.0.mlp_hyper_connection.hc_norm.weight  BF16 [8192]
+  mtp.layers.0.mlp_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  mtp.layers.0.mlp_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+--- ple non-shard ---
+  model.language_model.layers.1.ple.conv1d.weight  BF16 [8192, 1, 4]
+  model.language_model.layers.1.ple.key_proj.weight  BF16 [8192, 2048]
+  model.language_model.layers.1.ple.norm_conv.weight  BF16 [8192]
+  model.language_model.layers.1.ple.norm_key.weight  BF16 [8192]
+  model.language_model.layers.1.ple.norm_query.weight  BF16 [8192]
+  model.language_model.layers.1.ple.ple_embedding.layer_multipliers  I64 [3]
+  model.language_model.layers.1.ple.ple_embedding.ngram_heads_offsets  I64 [16]
+  model.language_model.layers.1.ple.ple_embedding.ngram_heads_vocab_sizes  I64 [16]
+  model.language_model.layers.1.ple.value_proj.weight  BF16 [2048, 2048]
+--- mtp all ---
+  mtp.fc_embedding.weight  BF16 [2048, 2048]
+  mtp.fc_hidden.weight  BF16 [2048, 2048]
+  mtp.hyper_connection_mixer.hc_norm.weight  BF16 [8192]
+  mtp.hyper_connection_mixer.input_mix_weight_down.weight  BF16 [256, 8192]
+  mtp.hyper_connection_mixer.input_mix_weight_up.weight  BF16 [8192, 256]
+  mtp.layers.0.attn_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  mtp.layers.0.attn_hyper_connection.hc_norm.weight  BF16 [8192]
+  mtp.layers.0.attn_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  mtp.layers.0.attn_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+  mtp.layers.0.mlp.experts.down_proj  BF16 [256, 2048, 512]
+  mtp.layers.0.mlp.experts.gate_up_proj  BF16 [256, 1024, 2048]
+  mtp.layers.0.mlp.gate.weight  BF16 [256, 2048]
+  mtp.layers.0.mlp.shared_expert.down_proj.weight  BF16 [2048, 512]
+  mtp.layers.0.mlp.shared_expert.gate_proj.weight  BF16 [512, 2048]
+  mtp.layers.0.mlp.shared_expert.up_proj.weight  BF16 [512, 2048]
+  mtp.layers.0.mlp.shared_expert_gate.weight  BF16 [1, 2048]
+  mtp.layers.0.mlp_hyper_connection.block_inject_weight.weight  BF16 [4, 8192]
+  mtp.layers.0.mlp_hyper_connection.hc_norm.weight  BF16 [8192]
+  mtp.layers.0.mlp_hyper_connection.input_mix_weight_down.weight  BF16 [256, 8192]
+  mtp.layers.0.mlp_hyper_connection.input_mix_weight_up.weight  BF16 [8192, 256]
+--- vision block0 ---
+  model.visual.blocks.0.attn.proj.bias  BF16 [1152]
+  model.visual.blocks.0.attn.proj.weight  BF16 [1152, 1152]
+  model.visual.blocks.0.attn.qkv.bias  BF16 [3456]
+  model.visual.blocks.0.attn.qkv.weight  BF16 [3456, 1152]
+  model.visual.blocks.0.mlp.linear_fc1.bias  BF16 [4304]
+  model.visual.blocks.0.mlp.linear_fc1.weight  BF16 [4304, 1152]
+  model.visual.blocks.0.mlp.linear_fc2.bias  BF16 [1152]
+  model.visual.blocks.0.mlp.linear_fc2.weight  BF16 [1152, 4304]
+  model.visual.blocks.0.norm1.bias  BF16 [1152]
+  model.visual.blocks.0.norm1.weight  BF16 [1152]
+  model.visual.blocks.0.norm2.bias  BF16 [1152]
+  model.visual.blocks.0.norm2.weight  BF16 [1152]
+--- vision non-block ---
+  model.visual.merger.linear_fc1.bias  BF16 [4608]
+  model.visual.merger.linear_fc1.weight  BF16 [4608, 4608]
+  model.visual.merger.linear_fc2.bias  BF16 [2048]
+  model.visual.merger.linear_fc2.weight  BF16 [2048, 4608]
+  model.visual.merger.norm.bias  BF16 [1152]
+  model.visual.merger.norm.weight  BF16 [1152]
+  model.visual.patch_embed.proj.bias  BF16 [1152]
+  model.visual.patch_embed.proj.weight  BF16 [1152, 3, 2, 16, 16]
+  model.visual.pos_embed.weight  BF16 [2304, 1152]
+PARAMS ngram_embedding total: 20480458752
+PARAMS experts fused all layers: 33017561088
+PARAMS shared_expert: 129058816
+PARAMS embed+lm_head: 1017118720
+PARAMS vision: 446571248
+PARAMS mtp: 858624768
+PARAMS linear_attn: 1011553920
+PARAMS self_attn: 314319104
+PARAMS ple non-ngram: 21028899
+KEY model.language_model.layers.0.linear_attn.in_proj_qkv.weight {'dtype': 'BF16', 'shape': [8192, 2048], 'data_offsets': [2038693888, 2072248320]}
+KEY model.language_model.layers.0.mlp.experts.down_proj {'dtype': 'BF16', 'shape': [256, 2048, 512], 'data_offsets': [0, 536870912]}
+KEY model.language_model.layers.0.mlp.experts.gate_up_proj {'dtype': 'BF16', 'shape': [256, 1024, 2048], 'data_offsets': [16384, 1073758208]}
+KEY mtp.layers.0.mlp.experts.down_proj {'dtype': 'BF16', 'shape': [256, 2048, 512], 'data_offsets': [2370608448, 2907479360]}
+KEY mtp.layers.0.mlp.experts.gate_up_proj {'dtype': 'BF16', 'shape': [256, 1024, 2048], 'data_offsets': [2907479360, 3981221184]}

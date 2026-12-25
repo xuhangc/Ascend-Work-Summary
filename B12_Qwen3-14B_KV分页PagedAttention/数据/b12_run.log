@@ -1,0 +1,131 @@
+=== B12 start Thu Dec 24 06:57:48 UTC 2026 ===
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.2                   Version: 25.5.2                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 3     910B2               | OK            | 115.4       39                0    / 0             |
+| 0                         | 0000:02:00.0  | 15          0    / 0          35059/ 65536         |
++===========================+===============+====================================================+
+| 4     910B2               | OK            | 94.2        37                0    / 0             |
+| 0                         | 0000:81:00.0  | 0           0    / 0          3393 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| 3       0                 | 2434          | python                   | 19178                   |
+| 3       0                 | 3435          | pt_main_thread           | 12597                   |
++===========================+===============+====================================================+
+| No running processes found in NPU 4                                                            |
++===========================+===============+====================================================+
+--- phase A block-size=default ---
+[serve] start b12_bs_default port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.90
+[serve] READY after 105s
+wait_ready(bs=default) rc=0
+[serve] engine args -> /root/work/results_serving/b12_bs_default_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=8 n=24 ...
+[bench]   -> ttft_mean=0.8725s tpot_mean=54.804ms out_tps=118.34 err=0
+[bench] WROTE /root/work/results_serving/b12_bs_default.json
+BENCH-DONE
+[serve] stopped
+--- phase A block-size=64 ---
+[serve] start b12_bs_64 port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.90 --block-size 64
+[serve] READY after 95s
+wait_ready(bs=64) rc=0
+[serve] engine args -> /root/work/results_serving/b12_bs_64_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=8 n=24 ...
+[bench]   -> ttft_mean=0.8859s tpot_mean=50.218ms out_tps=126.36 err=0
+[bench] WROTE /root/work/results_serving/b12_bs_64.json
+BENCH-DONE
+[serve] stopped
+--- phase A block-size=32 ---
+[serve] start b12_bs_32 port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.90 --block-size 32
+[serve] READY after 95s
+wait_ready(bs=32) rc=0
+[serve] engine args -> /root/work/results_serving/b12_bs_32_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=8 n=24 ...
+[bench]   -> ttft_mean=0.8592s tpot_mean=55.19ms out_tps=118.04 err=0
+[bench] WROTE /root/work/results_serving/b12_bs_32.json
+BENCH-DONE
+[serve] stopped
+--- phase A block-size=16 ---
+[serve] start b12_bs_16 port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.90 --block-size 16
+[serve] READY after 90s
+wait_ready(bs=16) rc=0
+[serve] engine args -> /root/work/results_serving/b12_bs_16_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=8 n=24 ...
+[bench]   -> ttft_mean=0.8895s tpot_mean=50.07ms out_tps=126.57 err=0
+[bench] WROTE /root/work/results_serving/b12_bs_16.json
+BENCH-DONE
+[serve] stopped
+--- phase B kv pressure: max-num-seqs 128, conc 16/32/64 ---
+[serve] start b12_kvpressure port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.92 --max-num-seqs 128
+[serve] READY after 95s
+wait_ready(kvpressure) rc=0
+[serve] engine args -> /root/work/results_serving/b12_kvpressure_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8, 4000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=16 n=48 ...
+=== B12 start Thu Dec 24 07:18:00 UTC 2026 ===
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.2                   Version: 25.5.2                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 3     910B2               | OK            | 94.4        36                0    / 0             |
+| 0                         | 0000:02:00.0  | 0           0    / 0          3393 / 65536         |
++===========================+===============+====================================================+
+| 4     910B2               | OK            | 92.6        34                0    / 0             |
+| 0                         | 0000:81:00.0  | 0           0    / 0          3393 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 3                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 4                                                            |
++===========================+===============+====================================================+
+--- phase A bs=default: json exists, skip ---
+--- phase A bs=64: json exists, skip ---
+--- phase A bs=32: json exists, skip ---
+--- phase A bs=16: json exists, skip ---
+--- phase B kv pressure: max-num-seqs 128, conc 16/32/64 ---
+[serve] start b12_kvpressure port=8000 model=/root/work/models/Qwen3-14B extra: --max-model-len 8192 --gpu-memory-utilization 0.92 --max-num-seqs 128
+[serve] READY after 100s
+wait_ready(kvpressure) rc=0
+[serve] engine args -> /root/work/results_serving/b12_kvpressure_engine_args.txt
+[bench] loading tokenizer /root/work/models/Qwen3-14B ...
+[bench] prompt pools built: {1000: 8, 4000: 8}
+[bench] warming up ...
+[bench] profile input=1000tok conc=16 n=48 ...
+[bench]   -> ttft_mean=1.3686s tpot_mean=52.973ms out_tps=252.69 err=0
+[bench] profile input=1000tok conc=32 n=96 ...
+[bench]   -> ttft_mean=2.3207s tpot_mean=63.682ms out_tps=393.1 err=0
+[bench] profile input=1000tok conc=64 n=192 ...
+[bench]   -> ttft_mean=4.1545s tpot_mean=84.346ms out_tps=550.44 err=0
+[bench] profile input=4000tok conc=16 n=48 ...
+[bench]   -> ttft_mean=4.8543s tpot_mean=80.291ms out_tps=136.05 err=0
+[bench] profile input=4000tok conc=32 n=96 ...
+[bench]   -> ttft_mean=9.2074s tpot_mean=133.469ms out_tps=156.56 err=0
+[bench] profile input=4000tok conc=64 n=192 ...
+[bench]   -> ttft_mean=26.696s tpot_mean=158.901ms out_tps=160.02 err=0
+[bench] WROTE /root/work/results_serving/b12_kvpressure.json
+BENCH-DONE
+bench(kvpressure) rc=0
+[serve] stopped
+--- phase C TP=2: waiting for A09-DONE (card0 全程被 A09 DPO+bench 占用) ---

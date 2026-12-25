@@ -1,0 +1,65 @@
+[env] device=cpu dtype=torch.float32 torch=2.5.1 cpu={'machine': 'aarch64', 'processor': 'aarch64', 'python': '3.11.10', 'CPU implementer': '0x48'}
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights:   2%|▏         | 1/55 [01:12<1:05:38, 72.94s/it]Loading weights: 100%|██████████| 55/55 [01:12<00:00,  1.33s/it] 
+[transformers] [1mQwen3_5TextModel LOAD REPORT[0m from: /root/work/models/Qwen3.5-9B
+Key                                                        | Status     |  | 
+-----------------------------------------------------------+------------+--+-
+layers.{4...30}.linear_attn.out_proj.weight                | UNEXPECTED |  | 
+layers.{4...31}.mlp.up_proj.weight                         | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.proj.bias                | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm2.weight                  | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc2.bias           | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm2.bias                    | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.in_proj_qkv.weight             | UNEXPECTED |  | 
+layers.{4...31}.input_layernorm.weight                     | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm1.bias                    | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.proj.weight              | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc1.bias           | UNEXPECTED |  | 
+model.visual.merger.norm.weight                            | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc1.weight         | UNEXPECTED |  | 
+layers.{4...31}.mlp.down_proj.weight                       | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.norm.weight                    | UNEXPECTED |  | 
+layers.{4...31}.mlp.gate_proj.weight                       | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.q_proj.weight | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.in_proj_z.weight               | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.q_norm.weight | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.dt_bias                        | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.in_proj_a.weight               | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.A_log                          | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc2.weight         | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.qkv.bias                 | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.in_proj_b.weight               | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.o_proj.weight | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm1.weight                  | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.v_proj.weight | UNEXPECTED |  | 
+layers.{4...31}.post_attention_layernorm.weight            | UNEXPECTED |  | 
+layers.{4...30}.linear_attn.conv1d.weight                  | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.k_norm.weight | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.qkv.weight               | UNEXPECTED |  | 
+layers.{7, 11, 15, 19, 23, 27, 31}.self_attn.k_proj.weight | UNEXPECTED |  | 
+model.visual.merger.norm.bias                              | UNEXPECTED |  | 
+model.visual.merger.linear_fc1.weight                      | UNEXPECTED |  | 
+model.visual.merger.linear_fc2.bias                        | UNEXPECTED |  | 
+model.visual.patch_embed.proj.weight                       | UNEXPECTED |  | 
+model.visual.merger.linear_fc1.bias                        | UNEXPECTED |  | 
+model.visual.pos_embed.weight                              | UNEXPECTED |  | 
+model.visual.merger.linear_fc2.weight                      | UNEXPECTED |  | 
+model.visual.patch_embed.proj.bias                         | UNEXPECTED |  | 
+lm_head.weight                                             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[lm_head] 从 model.safetensors-00001-of-00004.safetensors:lm_head.weight 载入 shape=(248320, 4096)
+[load] layers=4 vocab=248320 params=1,882,068,032 load_s=119.9
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[bench] prefill=32tok TTFT=38.069s (0.84tok/s) TPOT=6873.87ms decode=0.15tok/s peak=NoneGB gen='"S- '
+[bench] prefill=64tok TTFT=44.480s (1.44tok/s) TPOT=4703.82ms decode=0.21tok/s peak=NoneGB gen='随/ly'
+[save] -> /tmp/b01_smoke/b01_qwen35_9b.json
+
+=== B01 汇总 (Qwen3.5-9B 单卡昇腾) ===
+ prefill_tok   TTFT(s)  TTFT tok/s  TPOT(ms)  decode tok/s  peak(GB)
+          32    38.069         0.8   6873.87          0.15      0.00
+          64    44.480         1.4   4703.82          0.21      0.00
+B01-DONE

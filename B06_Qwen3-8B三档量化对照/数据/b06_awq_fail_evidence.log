@@ -1,0 +1,103 @@
+===AWQ config.json quant/dtype/arch===
+  "architectures": [
+  "model_type": "qwen3",
+  "quantization_config": {
+    "quant_method": "awq",
+  "torch_dtype": "float16",
+===W8A8 config (for contrast)===
+    "architectures": [
+    "model_type": "qwen3",
+    "torch_dtype": "bfloat16",
+===AWQ SERVE LOG lines===
+217 /root/work/serving_logs/b06_awq_serve.log
+===AWQ SERVE LOG TAIL 90===
+    raise e from None
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/engine/multiprocessing/engine.py", line 446, in run_mp_engine
+    engine = MQLLMEngine.from_vllm_config(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/engine/multiprocessing/engine.py", line 133, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/engine/multiprocessing/engine.py", line 87, in __init__
+    self.engine = LLMEngine(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 265, in __init__
+    self.model_executor = executor_class(vllm_config=vllm_config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/executor/executor_base.py", line 53, in __init__
+    self._init_executor()
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/executor/uniproc_executor.py", line 48, in _init_executor
+    self.collective_rpc("load_model")
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/executor/uniproc_executor.py", line 57, in collective_rpc
+    answer = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/utils.py", line 2671, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/worker/worker.py", line 240, in load_model
+    self.model_runner.load_model()
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/worker/model_runner.py", line 997, in load_model
+    self.model = get_model(vllm_config=self.vllm_config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/__init__.py", line 59, in get_model
+    return loader.load_model(vllm_config=vllm_config,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 38, in load_model
+    model = initialize_model(vllm_config=vllm_config,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 62, in initialize_model
+    return model_class(vllm_config=vllm_config, prefix=prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/models/qwen3.py", line 422, in __init__
+    self.model = CustomQwen3Model(vllm_config=vllm_config,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 152, in __init__
+    old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/models/qwen3.py", line 341, in __init__
+    super().__init__(vllm_config=vllm_config,
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 152, in __init__
+    old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/qwen2.py", line 305, in __init__
+    self.embed_tokens = VocabParallelEmbedding(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/layers/vocab_parallel_embedding.py", line 234, in __init__
+    quant_method = quant_config.get_quant_method(self, prefix=prefix)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/quantization/quant_config.py", line 110, in get_quant_method
+    if self.is_layer_skipped_ascend(prefix,
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/quantization/quant_config.py", line 142, in is_layer_skipped_ascend
+    is_skipped = self.quant_description[prefix + '.weight'] == "FLOAT"
+                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'model.embed_tokens.weight'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1387, in <module>
+    uvloop.run(run_server(args))
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/uvloop/__init__.py", line 89, in run
+    return runner.run(wrapper())
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.10/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1514, in uvloop.loop.Loop.run_until_complete
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1323, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1343, in run_server_worker
+    async with build_async_engine_client(args, client_config) as engine_client:
+  File "/usr/local/python3.11.10/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 155, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/local/python3.11.10/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 288, in build_async_engine_client_from_engine_args
+    raise RuntimeError(
+RuntimeError: Engine process failed to start. See stack trace for the root cause.
+[ERROR] 2026-12-24-11:33:04 (PID:1454, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

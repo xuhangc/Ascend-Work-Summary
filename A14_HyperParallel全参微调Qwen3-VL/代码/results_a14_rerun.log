@@ -1,0 +1,4 @@
+=== A14 RERUN v2 (HP text-only shard + FSDP1 custom wrap) Tue Dec 22 05:16:56 UTC 2026 ===
+HP-EXIT=0 WALL=164s
+FSDP1-EXIT=1 WALL=32s
+=== A14-RERUN-DONE Tue Dec 22 05:20:12 UTC 2026 ===

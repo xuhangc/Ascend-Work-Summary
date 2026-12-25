@@ -1,0 +1,5 @@
+### single vram run ###
+SINGLE2-EXIT=0 WALL=57s
+### ddp vram run ###
+DDP2-EXIT=0 WALL=52s
+=== A06-VRAM-DONE ===

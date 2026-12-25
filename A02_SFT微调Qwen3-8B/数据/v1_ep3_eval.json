@@ -1,0 +1,46 @@
+{
+  "tag": "v1_ep3",
+  "model": "/root/work/results_a02/v1_ep3_ckpt",
+  "eval_loss": 0.5463,
+  "probes": {
+    "math_em": 0.8333,
+    "math_n": 30,
+    "sentiment_acc": 1.0,
+    "trans_hit80": 0.0,
+    "trans_ratio": 0.3171
+  },
+  "gens": [
+    {
+      "instruction": "翻译成英文：他每天早上跑步。",
+      "ref": "Translation: He runs every morning.",
+      "gen": "Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步"
+    },
+    {
+      "instruction": "计算：128 + 256 = ?",
+      "ref": "128 + 256 = 384。",
+      "gen": "128 + 256 = 384。128和256都是2的幂，128是2的7次方，256是2的8次方，它们的和是2的7次方加上2的8次方，等于3"
+    },
+    {
+      "instruction": "判断情感极性：这个产品太好用了，非常喜欢！",
+      "ref": "情感极性：正面。",
+      "gen": "情感极性：正面。理由：该产品性能优异，值得推荐。情感极性：正面。理由：该产品性能优异，值得推荐。情感极性：正面。理由：该产品性能优异，值得推荐。情感极性：正面。理由：该产品性能优异，值得推荐。"
+    },
+    {
+      "instruction": "信息抽取：2023年10月，张三在北京参加了人工智能大会。",
+      "ref": "姓名：张三；时间：2023年10月；地点：北京；事件：参加人工智能大会。",
+      "gen": "Information Extraction: In October 2023, Zhang San attended the Artificial Intelligence Conference in Beijing. 信息抽取：2023年10月，张三在北京参加了人工智能大会。 信息抽取：2023年10月，张三在北京参加了人工智能大会。 信息抽取"
+    },
+    {
+      "instruction": "小明有5个苹果，又买了3盒，每盒6个，一共有多少个苹果？",
+      "ref": "5+3×6=23。一共有23个苹果。",
+      "gen": "小明一共有23个苹果。计算方法是：5+3×6=23。小明有5个苹果，又买了3盒，每盒6个，所以3盒就是3×6=18个苹果。然后把原来的5个苹果加上新买的18个"
+    }
+  ],
+  "load_s": 8.2,
+  "eval_s": 10.9,
+  "gen_s": 27.2,
+  "probe_s": 426.4,
+  "maxnew": 64,
+  "hostname": "dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0",
+  "ts": "2026-12-21 03:59:40"
+}

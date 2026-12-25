@@ -1,0 +1,75 @@
+Traceback (most recent call last):
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch_npu/__init__.py", line 41, in <module>
+    import torch_npu.npu
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch_npu/npu/__init__.py", line 128, in <module>
+    from torch_npu.utils import _should_print_warning
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch_npu/utils/__init__.py", line 4, in <module>
+    from torch_npu import _C
+ImportError: libhccl.so: cannot open shared object file: No such file or directory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch/__init__.py", line 2637, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.10/lib/python3.11/importlib/metadata/__init__.py", line 202, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.10/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch_npu/__init__.py", line 43, in <module>
+    from torch_npu.utils._error_code import ErrCode, pta_error
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch_npu/utils/__init__.py", line 4, in <module>
+    from torch_npu import _C
+ImportError: libhccl.so: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/work/pydeps5/transformers/utils/import_utils.py", line 2600, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/pydeps5/transformers/utils/import_utils.py", line 2831, in _get_module
+    raise e
+  File "/root/work/pydeps5/transformers/utils/import_utils.py", line 2829, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.10/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/work/pydeps5/transformers/models/auto/configuration_auto.py", line 23, in <module>
+    from ...configuration_utils import PreTrainedConfig
+  File "/root/work/pydeps5/transformers/configuration_utils.py", line 35, in <module>
+    from .generation.configuration_utils import GenerationConfig
+  File "/root/work/pydeps5/transformers/generation/configuration_utils.py", line 62, in <module>
+    from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor
+  File "/root/work/pydeps5/transformers/generation/logits_process.py", line 21, in <module>
+    import torch
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch/__init__.py", line 2665, in <module>
+    _import_device_backends()
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/torch/__init__.py", line 2641, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_npu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/root/work/pydeps5/transformers/utils/import_utils.py", line 2688, in __getattr__
+    raise ModuleNotFoundError(import_error_message) from e
+ModuleNotFoundError: Could not import module 'AutoConfig'. Are this object's requirements defined correctly? Set the logging verbosity to DEBUG for the original import error.
+5.20.2

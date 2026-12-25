@@ -1,0 +1,9 @@
+Version: 2.8.0
+Version: 0.36.2
+=== try tf5271+pydeps5 hub ===
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+5.27.1
+<class 'transformers.models.qwen4_moe.configuration_qwen4_moe.Qwen4MoeConfig'> qwen4_moe
+['Qwen4MoeForConditionalGeneration']
+40 256

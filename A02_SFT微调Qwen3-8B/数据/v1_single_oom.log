@@ -1,0 +1,297 @@
+[v1single-watcher] started Mon Dec 21 04:51:55 UTC 2026 pid=32480
+[v1single-watcher] SWEEP-A02.done seen Mon Dec 21 05:46:56 UTC 2026; waiting for chain1 repair + A10 start
+[v1single-watcher] chain1 reached A10 Mon Dec 21 06:12:36 UTC 2026; npu:1 free; stagger 30s
+[v1single-watcher] NPU state before launch:
+| 1     910B2               | OK            | 88.9        36                0    / 0             |
+| 7     910B2               | OK            | 89.2        36                0    / 0             |
+[v1single-watcher] === retrain v1_single on npu:1 Mon Dec 21 06:13:07 UTC 2026 ===
+[2026-12-21 06:13:28,207] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00, 23.82it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 30.47it/s]
+[2026-12-21 06:13:35,855] [INFO] [logging.py:128:log_dist] [Rank -1] DeepSpeed info: version=0.16.4, git-hash=unknown, git-branch=unknown
+[2026-12-21 06:13:35,856] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-21 06:13:35,856] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend hccl
+[2026-12-21 06:13:35,861] [INFO] [config.py:734:__init__] Config mesh_device None world_size = 1
+[2026-12-21 06:13:36,261] [INFO] [logging.py:128:log_dist] [Rank 0] DeepSpeed Flops Profiler Enabled: False
+Using /root/.cache/torch_extensions/py310_cpu as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py310_cpu/cpu_adam/build.ninja...
+Building extension module cpu_adam...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module cpu_adam...
+Time to load cpu_adam op: 0.5025608539581299 seconds
+Adam Optimizer #0 is created with scalar arithmetic capability.
+Config: alpha=0.000010, betas=(0.900000, 0.999000), weight_decay=0.010000, adam_w=1
+[2026-12-21 06:13:38,048] [INFO] [logging.py:128:log_dist] [Rank 0] Using DeepSpeed Optimizer param name adamw as basic optimizer
+[2026-12-21 06:13:38,048] [INFO] [logging.py:128:log_dist] [Rank 0] Removing param_group that has no 'params' in the basic Optimizer
+[2026-12-21 06:13:38,100] [INFO] [logging.py:128:log_dist] [Rank 0] DeepSpeed Basic Optimizer = DeepSpeedCPUAdam
+[2026-12-21 06:13:38,101] [INFO] [utils.py:59:is_zero_supported_optimizer] Checking ZeRO support for optimizer=DeepSpeedCPUAdam type=<class 'deepspeed.ops.adam.cpu_adam.DeepSpeedCPUAdam'>
+[2026-12-21 06:13:38,101] [INFO] [logging.py:128:log_dist] [Rank 0] Creating torch.bfloat16 ZeRO stage 2 optimizer
+[2026-12-21 06:13:38,101] [INFO] [stage_1_and_2.py:149:__init__] Reduce bucket size 200000000
+[2026-12-21 06:13:38,101] [INFO] [stage_1_and_2.py:150:__init__] Allgather bucket size 200000000
+[2026-12-21 06:13:38,101] [INFO] [stage_1_and_2.py:151:__init__] CPU Offload: True
+[2026-12-21 06:13:38,102] [INFO] [stage_1_and_2.py:152:__init__] Round robin gradient partitioning: False
+[2026-12-21 06:13:48,322] [INFO] [utils.py:781:see_memory_usage] Before initializing optimizer states
+[2026-12-21 06:13:48,324] [INFO] [utils.py:782:see_memory_usage] MA 16.42 GB         Max_MA 16.42 GB         CA 16.42 GB         Max_CA 16 GB 
+[2026-12-21 06:13:48,324] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 104.11 GB, percent = 6.9%
+[2026-12-21 06:13:50,353] [INFO] [utils.py:781:see_memory_usage] After initializing optimizer states
+[2026-12-21 06:13:50,354] [INFO] [utils.py:782:see_memory_usage] MA 16.42 GB         Max_MA 16.42 GB         CA 16.42 GB         Max_CA 16 GB 
+[2026-12-21 06:13:50,355] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 134.68 GB, percent = 8.9%
+[2026-12-21 06:13:50,355] [INFO] [stage_1_and_2.py:550:__init__] optimizer state initialized
+[2026-12-21 06:13:50,608] [INFO] [utils.py:781:see_memory_usage] After initializing ZeRO optimizer
+[2026-12-21 06:13:50,609] [INFO] [utils.py:782:see_memory_usage] MA 16.42 GB         Max_MA 16.42 GB         CA 16.42 GB         Max_CA 16 GB 
+[2026-12-21 06:13:50,609] [INFO] [utils.py:789:see_memory_usage] CPU Virtual Memory:  used = 134.68 GB, percent = 8.9%
+[2026-12-21 06:13:50,631] [INFO] [logging.py:128:log_dist] [Rank 0] DeepSpeed Final Optimizer = DeepSpeedZeroOptimizer
+[2026-12-21 06:13:50,631] [WARNING] [lr_schedules.py:683:get_lr] Attempting to get learning rate from scheduler before it has started
+[2026-12-21 06:13:50,632] [INFO] [logging.py:128:log_dist] [Rank 0] DeepSpeed using configured LR scheduler = WarmupDecayLR
+[2026-12-21 06:13:50,632] [INFO] [logging.py:128:log_dist] [Rank 0] DeepSpeed LR Scheduler = <deepspeed.runtime.lr_schedules.WarmupDecayLR object at 0xfffeb0c4a650>
+[2026-12-21 06:13:50,632] [INFO] [logging.py:128:log_dist] [Rank 0] step=0, skipped=0, lr=[0.0], mom=[[0.9, 0.999]]
+[2026-12-21 06:13:50,635] [INFO] [config.py:1001:print] DeepSpeedEngine configuration:
+[2026-12-21 06:13:50,635] [INFO] [config.py:1005:print]   activation_checkpointing_config  {
+    "partition_activations": false, 
+    "contiguous_memory_optimization": false, 
+    "cpu_checkpointing": false, 
+    "number_checkpoints": null, 
+    "synchronize_checkpoint_boundary": false, 
+    "profile": false
+}
+[2026-12-21 06:13:50,636] [INFO] [config.py:1005:print]   aio_config ................... {'block_size': 1048576, 'queue_depth': 8, 'intra_op_parallelism': 1, 'single_submit': False, 'overlap_events': True, 'use_gds': False}
+[2026-12-21 06:13:50,636] [INFO] [config.py:1005:print]   amp_enabled .................. False
+[2026-12-21 06:13:50,636] [INFO] [config.py:1005:print]   amp_params ................... False
+[2026-12-21 06:13:50,636] [INFO] [config.py:1005:print]   autotuning_config ............ {
+    "enabled": false, 
+    "start_step": null, 
+    "end_step": null, 
+    "metric_path": null, 
+    "arg_mappings": null, 
+    "metric": "throughput", 
+    "model_info": null, 
+    "results_dir": "autotuning_results", 
+    "exps_dir": "autotuning_exps", 
+    "overwrite": true, 
+    "fast": true, 
+    "start_profile_step": 3, 
+    "end_profile_step": 5, 
+    "tuner_type": "gridsearch", 
+    "tuner_early_stopping": 5, 
+    "tuner_num_trials": 50, 
+    "model_info_path": null, 
+    "mp_size": 1, 
+    "max_train_batch_size": null, 
+    "min_train_batch_size": 1, 
+    "max_train_micro_batch_size_per_gpu": 1.024000e+03, 
+    "min_train_micro_batch_size_per_gpu": 1, 
+    "num_tuning_micro_batch_sizes": 3
+}
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   bfloat16_enabled ............. True
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   bfloat16_immediate_grad_update  False
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   checkpoint_parallel_write_pipeline  False
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   checkpoint_tag_validation_enabled  True
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   checkpoint_tag_validation_fail  False
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   comms_config ................. <deepspeed.comm.config.DeepSpeedCommsConfig object at 0xfffee29a3ac0>
+[2026-12-21 06:13:50,637] [INFO] [config.py:1005:print]   communication_data_type ...... None
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   compression_config ........... {'weight_quantization': {'shared_parameters': {'enabled': False, 'quantizer_kernel': False, 'schedule_offset': 0, 'quantize_groups': 1, 'quantize_verbose': False, 'quantization_type': 'symmetric', 'quantize_weight_in_forward': False, 'rounding': 'nearest', 'fp16_mixed_quantize': False, 'quantize_change_ratio': 0.001}, 'different_groups': {}}, 'activation_quantization': {'shared_parameters': {'enabled': False, 'quantization_type': 'symmetric', 'range_calibration': 'dynamic', 'schedule_offset': 1000}, 'different_groups': {}}, 'sparse_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'row_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'head_pruning': {'shared_parameters': {'enabled': False, 'method': 'topk', 'schedule_offset': 1000}, 'different_groups': {}}, 'channel_pruning': {'shared_parameters': {'enabled': False, 'method': 'l1', 'schedule_offset': 1000}, 'different_groups': {}}, 'layer_reduction': {'enabled': False}}
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   curriculum_enabled_legacy .... False
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   curriculum_params_legacy ..... False
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   data_efficiency_config ....... {'enabled': False, 'seed': 1234, 'data_sampling': {'enabled': False, 'num_epochs': 1000, 'num_workers': 0, 'curriculum_learning': {'enabled': False}}, 'data_routing': {'enabled': False, 'random_ltd': {'enabled': False, 'layer_token_lr_schedule': {'enabled': False}}}}
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   data_efficiency_enabled ...... False
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   dataloader_drop_last ......... False
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   disable_allgather ............ False
+[2026-12-21 06:13:50,638] [INFO] [config.py:1005:print]   dump_state ................... False
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   dynamic_loss_scale_args ...... None
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_enabled ........... False
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_gas_boundary_resolution  1
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_layer_name ........ bert.encoder.layer
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_layer_num ......... 0
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_max_iter .......... 100
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_stability ......... 1e-06
+[2026-12-21 06:13:50,639] [INFO] [config.py:1005:print]   eigenvalue_tol ............... 0.01
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   eigenvalue_verbose ........... False
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   elasticity_enabled ........... False
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   flops_profiler_config ........ {
+    "enabled": false, 
+    "recompute_fwd_factor": 0.0, 
+    "profile_step": 1, 
+    "module_depth": -1, 
+    "top_modules": 1, 
+    "detailed": true, 
+    "output_file": null
+}
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   fp16_auto_cast ............... None
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   fp16_enabled ................. False
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   fp16_master_weights_and_gradients  False
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   global_rank .................. 0
+[2026-12-21 06:13:50,640] [INFO] [config.py:1005:print]   grad_accum_dtype ............. None
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   gradient_accumulation_steps .. 16
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   gradient_clipping ............ 1.0
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   gradient_predivide_factor .... 1.0
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   graph_harvesting ............. False
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   hybrid_engine ................ enabled=False max_out_tokens=512 inference_tp_size=1 release_inference_cache=False pin_parameters=True tp_gather_partition_size=8
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   initial_dynamic_scale ........ 1
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   load_universal_checkpoint .... False
+[2026-12-21 06:13:50,641] [INFO] [config.py:1005:print]   loss_scale ................... 1.0
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   memory_breakdown ............. False
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   mics_hierarchial_params_gather  False
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   mics_shard_size .............. -1
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   monitor_config ............... tensorboard=TensorBoardConfig(enabled=False, output_path='', job_name='DeepSpeedJobName') comet=CometConfig(enabled=False, samples_log_interval=100, project=None, workspace=None, api_key=None, experiment_name=None, experiment_key=None, online=None, mode=None) wandb=WandbConfig(enabled=False, group=None, team=None, project='deepspeed') csv_monitor=CSVConfig(enabled=False, output_path='', job_name='DeepSpeedJobName')
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   nebula_config ................ {
+    "enabled": false, 
+    "persistent_storage_path": null, 
+    "persistent_time_interval": 100, 
+    "num_of_version_in_retention": 2, 
+    "enable_nebula_load": true, 
+    "load_path": null
+}
+[2026-12-21 06:13:50,642] [INFO] [config.py:1005:print]   optimizer_legacy_fusion ...... False
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   optimizer_name ............... adamw
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   optimizer_params ............. {'lr': 1e-05, 'betas': [0.9, 0.999], 'eps': 1e-08, 'weight_decay': 0.01}
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   pipeline ..................... {'stages': 'auto', 'partition': 'best', 'seed_layers': False, 'activation_checkpoint_interval': 0, 'pipe_partitioned': True, 'grad_partitioned': True}
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   pld_enabled .................. False
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   pld_params ................... False
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   prescale_gradients ........... False
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   scheduler_name ............... WarmupDecayLR
+[2026-12-21 06:13:50,643] [INFO] [config.py:1005:print]   scheduler_params ............. {'total_num_steps': 50, 'warmup_min_lr': 0.0, 'warmup_max_lr': 1e-05, 'warmup_num_steps': 5}
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   seq_parallel_communication_data_type  torch.float32
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   sparse_attention ............. None
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   sparse_gradients_enabled ..... False
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   steps_per_print .............. 20
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   tensor_parallel_config ....... dtype=torch.float16 autotp_size=0 tensor_parallel=TPConfig(tp_size=1, tp_grain_size=1, mpu=None, tp_group=None) injection_policy_tuple=None keep_module_on_host=False replace_with_kernel_inject=False
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   timers_config ................ enabled=True synchronized=True
+[2026-12-21 06:13:50,644] [INFO] [config.py:1005:print]   train_batch_size ............. 16
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   train_micro_batch_size_per_gpu  1
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   use_data_before_expert_parallel_  False
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   use_node_local_storage ....... False
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   wall_clock_breakdown ......... False
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   weight_quantization_config ... None
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   world_size ................... 1
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   zero_allow_untested_optimizer  False
+[2026-12-21 06:13:50,645] [INFO] [config.py:1005:print]   zero_config .................. stage=2 contiguous_gradients=True reduce_scatter=True reduce_bucket_size=200000000 use_multi_rank_bucket_allreduce=True allgather_partitions=True allgather_bucket_size=200000000 overlap_comm=True load_from_fp32_weights=True elastic_checkpoint=False offload_param=None offload_optimizer=DeepSpeedZeroOffloadOptimizerConfig(device='cpu', nvme_path=None, buffer_count=4, pin_memory=True, pipeline_read=False, pipeline_write=False, fast_init=False, ratio=1.0) sub_group_size=1000000000 cpu_offload_param=None cpu_offload_use_pin_memory=None cpu_offload=None prefetch_bucket_size=50000000 param_persistence_threshold=100000 model_persistence_threshold=9223372036854775807 max_live_parameters=1000000000 max_reuse_distance=1000000000 gather_16bit_weights_on_model_save=False module_granularity_threshold=0 use_all_reduce_for_fetch_params=False stage3_gather_fp16_weights_on_model_save=False ignore_unused_parameters=True legacy_stage1=False round_robin_gradients=False zero_hpz_partition_size=1 zero_quantized_weights=False zero_quantized_nontrainable_weights=False zero_quantized_gradients=False zeropp_loco_param=None mics_shard_size=-1 mics_hierarchical_params_gather=False memory_efficient_linear=True pipeline_loading_checkpoint=False override_module_apply=True log_trace_cache_warnings=False
+[2026-12-21 06:13:50,646] [INFO] [config.py:1005:print]   zero_enabled ................. True
+[2026-12-21 06:13:50,646] [INFO] [config.py:1005:print]   zero_force_ds_cpu_optimizer .. True
+[2026-12-21 06:13:50,646] [INFO] [config.py:1005:print]   zero_optimization_stage ...... 2
+[2026-12-21 06:13:50,646] [INFO] [config.py:991:print_user_config]   json = {
+    "train_micro_batch_size_per_gpu": 1, 
+    "gradient_accumulation_steps": 16, 
+    "train_batch_size": 16, 
+    "gradient_clipping": 1.0, 
+    "steps_per_print": 20, 
+    "bf16": {
+        "enabled": true
+    }, 
+    "zero_optimization": {
+        "stage": 2, 
+        "allgather_bucket_size": 2.000000e+08, 
+        "reduce_bucket_size": 2.000000e+08, 
+        "overlap_comm": true, 
+        "contiguous_gradients": true, 
+        "offload_optimizer": {
+            "device": "cpu", 
+            "pin_memory": true
+        }
+    }, 
+    "optimizer": {
+        "type": "AdamW", 
+        "params": {
+            "lr": 1e-05, 
+            "betas": [0.9, 0.999], 
+            "eps": 1e-08, 
+            "weight_decay": 0.01
+        }
+    }, 
+    "scheduler": {
+        "type": "WarmupDecayLR", 
+        "params": {
+            "total_num_steps": 50, 
+            "warmup_min_lr": 0.0, 
+            "warmup_max_lr": 1e-05, 
+            "warmup_num_steps": 5
+        }
+    }
+}
+[v1_single] params=8.19B steps=50 warmup=5 load=9s ds_init=15s enc=0s
+[rank0]:[W1221 06:14:07.778137808 compiler_depend.ts:133] Warning: Warning: Device do not support double dtype now, dtype cast repalce with float. (function operator())
+[rank0]:[W1221 06:14:10.323709699 compiler_depend.ts:63] Warning: Warning: The torch.npu.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='npu') to create tensors. (function operator())
+[v1_single] step 10/50 loss=0.3142 lr=9.11e-06 elapsed=262s peak=50.4GB
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/work/ascend-lab/a02/train_sft_full.py", line 196, in <module>
+[rank0]:     main()
+[rank0]:   File "/root/work/ascend-lab/a02/train_sft_full.py", line 137, in main
+[rank0]:     engine.step()
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 2322, in step
+[rank0]:     self._take_model_step(lr_kwargs)
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/deepspeed/runtime/engine.py", line 2225, in _take_model_step
+[rank0]:     self.optimizer.step()
+[rank0]:   File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/deepspeed/runtime/zero/stage_1_and_2.py", line 1882, in step
+[rank0]:     fp32_partition.to(get_accelerator().current_device_name()).data)
+[rank0]: RuntimeError: NPU out of memory. Tried to allocate 30.51 GiB (NPU 0; 60.96 GiB total capacity; 16.43 GiB already allocated; 16.43 GiB current active; 13.39 GiB free; 46.94 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+[ERROR] 2026-12-21-06:19:52 (PID:47766, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+E1221 06:19:57.683000 281473816616992 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 47766) of binary: /root/miniconda3/envs/cm-model/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/cm-model/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_sft_full.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-21_06:19:57
+  host      : dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0.dl-b73c69e007bb3eefb49e2bbd1217cec2.6ed8f5066d3c4c1980a3a48f6eceb1de.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 47766)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[v1single-watcher] train EXIT=1 Mon Dec 21 06:19:58 UTC 2026
+ls: cannot access '/root/work/results_a02/v1_single.json': No such file or directory
+ls: cannot access '/root/work/results_a02/v1_single_ckpt/config.json': No such file or directory
+[v1single-watcher] === eval v1_single Mon Dec 21 06:19:58 UTC 2026 ===
+Traceback (most recent call last):
+  File "/root/work/pydeps/transformers/utils/hub.py", line 424, in cached_files
+    hf_hub_download(
+  File "/root/work/pydeps/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/root/work/pydeps/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/root/work/results_a02/v1_single_ckpt'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/work/ascend-lab/a02/eval_probes.py", line 177, in <module>
+    main()
+  File "/root/work/ascend-lab/a02/eval_probes.py", line 64, in main
+    tok = AutoTokenizer.from_pretrained(args.model)
+  File "/root/work/pydeps/transformers/models/auto/tokenization_auto.py", line 946, in from_pretrained
+    tokenizer_config = get_tokenizer_config(pretrained_model_name_or_path, **kwargs)
+  File "/root/work/pydeps/transformers/models/auto/tokenization_auto.py", line 778, in get_tokenizer_config
+    resolved_config_file = cached_file(
+  File "/root/work/pydeps/transformers/utils/hub.py", line 266, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/root/work/pydeps/transformers/utils/hub.py", line 470, in cached_files
+    resolved_files = [
+  File "/root/work/pydeps/transformers/utils/hub.py", line 471, in <listcomp>
+    _get_cache_file_to_return(path_or_repo_id, filename, cache_dir, revision) for filename in full_filenames
+  File "/root/work/pydeps/transformers/utils/hub.py", line 134, in _get_cache_file_to_return
+    resolved_file = try_to_load_from_cache(path_or_repo_id, full_filename, cache_dir=cache_dir, revision=revision)
+  File "/root/work/pydeps/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/root/work/pydeps/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/root/work/results_a02/v1_single_ckpt'. Use `repo_type` argument if needed.
+[ERROR] 2026-12-21-06:20:14 (PID:49082, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+[v1single-watcher] eval EXIT=1 Mon Dec 21 06:20:18 UTC 2026
+ls: cannot access '/root/work/results_a02/v1_single_eval.json': No such file or directory
+[v1single-watcher] ALL DONE Mon Dec 21 06:20:18 UTC 2026

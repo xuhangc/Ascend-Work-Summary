@@ -1,0 +1,21 @@
+{
+  "config": "single_recompute",
+  "seq": 8192,
+  "chunk": 4096,
+  "wall_s": 0.716,
+  "mem": {
+    "allocated_gb": 16.134,
+    "reserved_gb": 17.18,
+    "max_allocated_gb": 16.454,
+    "max_reserved_gb": 17.18,
+    "peak_alloc_gb": 16.454,
+    "peak_reserved_gb": 17.18
+  },
+  "hbm_before": {},
+  "hbm_after": {},
+  "phases_ms": {
+    "fa": 187.1,
+    "o_proj": 37.7,
+    "post_ln_mlp": 336.4
+  }
+}

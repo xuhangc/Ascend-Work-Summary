@@ -1,0 +1,16 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.36it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.35it/s]
+[single_1card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=4.9, tf=4.57.6
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[single_1card] gen-before done
+[single_1card] eval_loss_before(heldout12)=19.4007
+.[single_1card] step 0 loss=18.6904 t=2.998s peak=44.81GB
+[single_1card] step 10 loss=6.6594 t=0.592s peak=44.81GB
+[single_1card] step 20 loss=4.7295 t=0.585s peak=44.81GB
+[single_1card] step 30 loss=2.7004 t=0.597s peak=44.81GB
+[single_1card] step 40 loss=0.9267 t=0.593s peak=44.81GB
+[single_1card] step 50 loss=0.2193 t=0.604s peak=44.81GB
+[single_1card] step 60 loss=0.095 t=0.568s peak=44.81GB
+[single_1card] step 70 loss=0.0634 t=0.583s peak=44.81GB
+[single_1card] step 79 loss=0.06 t=0.583s peak=44.81GB
+[single_1card] gen-after done
+[single_1card] DONE peak=44.81GB step=0.63s eval 19.4007->0.0640 oom=False -> /root/work/results_a14/a14_single_1card.json

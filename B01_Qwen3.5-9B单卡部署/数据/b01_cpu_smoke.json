@@ -1,0 +1,41 @@
+{
+  "task": "B01",
+  "model": "/root/work/models/Qwen3.5-9B",
+  "model_type": "qwen3_5",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch": "2.5.1",
+  "transformers": "5.20.2",
+  "cpu": {
+    "machine": "aarch64",
+    "processor": "aarch64",
+    "python": "3.11.10",
+    "CPU implementer": "0x48"
+  },
+  "params": 1882068032,
+  "load_s": 119.9,
+  "keep_layers": 4,
+  "decode_tokens": 4,
+  "results": [
+    {
+      "prefill_tokens": 32,
+      "ttft_s": 38.0686,
+      "prefill_tok_per_s": 0.84,
+      "decode_tokens": 4,
+      "tpot_ms": 6873.87,
+      "decode_tok_per_s": 0.15,
+      "peak_alloc_GB": null,
+      "gen_preview": "\"S- "
+    },
+    {
+      "prefill_tokens": 64,
+      "ttft_s": 44.4799,
+      "prefill_tok_per_s": 1.44,
+      "decode_tokens": 4,
+      "tpot_ms": 4703.82,
+      "decode_tok_per_s": 0.21,
+      "peak_alloc_GB": null,
+      "gen_preview": "随/ly"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "tag": "b11_default",
+ "model": "qwen3-14b",
+ "long_tokens": 4000,
+ "short_tokens": 200,
+ "solo_ttft_s": [
+  0.744,
+  0.134,
+  0.133
+ ],
+ "long_ttft_s": 0.199,
+ "short_ttft_inflight_s": [
+  0.242,
+  0.242,
+  0.242
+ ],
+ "n_out": [
+  [
+   "long",
+   22,
+   1.29
+  ],
+  [
+   "short0",
+   16,
+   0.98
+  ],
+  [
+   "short1",
+   16,
+   0.98
+  ],
+  [
+   "short2",
+   16,
+   0.98
+  ]
+ ],
+ "short_delta_s": [
+  -0.095,
+  -0.095,
+  -0.095
+ ],
+ "solo_mean_ttft_s": 0.337
+}

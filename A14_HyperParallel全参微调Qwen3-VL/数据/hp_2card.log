@@ -1,0 +1,21 @@
+W1222 05:16:58.808000 281472973922336 torch/distributed/run.py:779] 
+W1222 05:16:58.808000 281472973922336 torch/distributed/run.py:779] *****************************************
+W1222 05:16:58.808000 281472973922336 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:16:58.808000 281472973922336 torch/distributed/run.py:779] *****************************************
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.40it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.39it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.84it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.83it/s]
+[hp_2card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=6.1, tf=4.57.6
+/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch_npu/utils/storage.py:38: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  if self.device.type != 'cpu':
+[hp_2card] fully_shard: 36 text layers only (vision+embed replicated, grad all-reduce per step), sharded=3.63B, setup_s=0.8
+[hp_2card] eval_loss_before(heldout12)=19.4007
+[hp_2card] step 0 loss=18.6904 t=2.607s peak=22.77GB
+[hp_2card] step 10 loss=6.6307 t=1.45s peak=30.87GB
+[hp_2card] step 20 loss=4.6471 t=1.449s peak=30.87GB
+[hp_2card] step 30 loss=2.6735 t=1.443s peak=30.87GB
+[hp_2card] step 40 loss=0.9605 t=1.443s peak=30.87GB
+[hp_2card] step 50 loss=0.2104 t=1.441s peak=30.87GB
+[hp_2card] step 60 loss=0.0919 t=1.452s peak=30.87GB
+[hp_2card] step 70 loss=0.067 t=1.447s peak=30.87GB
+[hp_2card] step 79 loss=0.0577 t=1.449s peak=30.87GB
+[hp_2card] DONE peak=30.87GB step=1.46s eval 19.4007->0.0596 oom=False -> /root/work/results_a14/a14_hp_2card.json

@@ -1,0 +1,33 @@
+{
+  "config": "single",
+  "seq": 32768,
+  "wall_s": 3.969,
+  "mem": {
+    "allocated_gb": 19.781,
+    "reserved_gb": 29.16,
+    "max_allocated_gb": 24.984,
+    "max_reserved_gb": 29.16,
+    "peak_alloc_gb": 24.984,
+    "peak_reserved_gb": 29.16
+  },
+  "hbm_before": {},
+  "hbm_after": {},
+  "phases_ms": {
+    "embed": 0.8,
+    "in_ln_first": 1.2,
+    "qkv_proj": 232.9,
+    "qk_norm_rope": 126.2,
+    "fa": 2040.8,
+    "kv_write": 14.5,
+    "o_proj": 148.7,
+    "tp_allreduce_attn": 0.0,
+    "post_attn_add_ln": 38.8,
+    "mlp_gate_up": 789.8,
+    "mlp_act": 88.1,
+    "mlp_down": 376.0,
+    "tp_allreduce_mlp": 0.0,
+    "next_in_add_ln": 68.6,
+    "residual_mlp": 0.7,
+    "final_norm_lm_head": 0.9
+  }
+}

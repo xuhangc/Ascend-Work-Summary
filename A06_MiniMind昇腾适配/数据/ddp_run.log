@@ -1,0 +1,15 @@
+W1222 04:59:50.241000 281473227862048 torch/distributed/run.py:779] 
+W1222 04:59:50.241000 281473227862048 torch/distributed/run.py:779] *****************************************
+W1222 04:59:50.241000 281473227862048 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 04:59:50.241000 281473227862048 torch/distributed/run.py:779] *****************************************
+[2026-12-22 04:59:58,474] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[2026-12-22 04:59:58,474] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+Model Params: 25.83M
+Trainable Params: 25.830M
+[rank0]:[W1222 05:00:11.422905280 compiler_depend.ts:103] Warning: Non finite check and unscale on NPU device! (function operator())
+Epoch:[1/1](50/256), loss: 7.5966, logits_loss: 7.5966, aux_loss: 0.0000, lr: 0.00045896, epoch_time: 0.0min
+Epoch:[1/1](100/256), loss: 7.4017, logits_loss: 7.4017, aux_loss: 0.0000, lr: 0.00035080, epoch_time: 0.0min
+Epoch:[1/1](150/256), loss: 7.3591, logits_loss: 7.3591, aux_loss: 0.0000, lr: 0.00021499, epoch_time: 0.0min
+Epoch:[1/1](200/256), loss: 7.3351, logits_loss: 7.3351, aux_loss: 0.0000, lr: 0.00010107, epoch_time: 0.0min
+Epoch:[1/1](250/256), loss: 7.1703, logits_loss: 7.1703, aux_loss: 0.0000, lr: 0.00005061, epoch_time: 0.0min
+Epoch:[1/1](255/256), loss: 7.2835, logits_loss: 7.2835, aux_loss: 0.0000, lr: 0.00005002, epoch_time: 0.0min

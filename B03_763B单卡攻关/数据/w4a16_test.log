@@ -1,0 +1,5 @@
+per-channel W8A16: ok max=0.0625 rel=1.00e-02 shape=(64, 4096)
+per-group g=128 scale [K/g,N]: max=0.0469 rel=7.50e-03
+per-group g=128 scale [N,K/g] FAILED: RuntimeError("call aclnnWeightQuantBatchMatmulV2 failed, detail:EZ1001: [PID: 319997] 2026-12-19-12:44:53.026.850 when antiquantScale's shape size is 2, it's shape should be [32, 4096], actual antiqua
+timing M=64: quant_matmul 0.064 ms vs bf16 matmul 0.030 ms (0.47x)
+timing M=2048: quant_matmul 0.467 ms vs bf16 0.311 ms (0.67x)

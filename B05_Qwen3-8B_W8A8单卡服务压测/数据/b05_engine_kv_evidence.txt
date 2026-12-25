@@ -1,0 +1,23 @@
+# B05 round1 引擎 KV 证据 (源: /root/work/serving_logs/b05_w8a8_serve.log, 12-24 12:00-12:12)
+# 用途: 报告 §4.2 拐点归因 + §4.3 KV 预算三方对账 的引擎实际/观测数据
+
+## [引擎实际] Maximum concurrency (KV 容量拐点)
+INFO 12-24 12:00:46 [executor_base.py:118] Maximum concurrency for 8192 tokens per request: 36.86x
+
+## [观测] bench 期间 GPU KV cache usage 峰值 top8 (%)
+11.2
+11.2
+10.9
+10.9
+10.9
+5.6
+5.4
+5.4
+
+## [观测] 峰值并发 Running / Waiting reqs
+Running top3: 8 8 8 
+Waiting top3: 
+
+## [round2 崩溃证据] b05_w8a8_n32_serve.log 大小
+-rw-r--r-- 1 root root 0 Dec 24 12:12 /root/work/serving_logs/b05_w8a8_n32_serve.log
+(0 字节 = round2 server 启动即死,写日志前崩溃)

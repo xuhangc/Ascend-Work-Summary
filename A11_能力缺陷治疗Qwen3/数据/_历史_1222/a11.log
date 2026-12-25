@@ -1,0 +1,260 @@
+=== [1/6] 生成治疗数据(系数随机, 与 A10 评测 60 探针不重叠 => 无泄漏) ===
+WROTE 120 samples ({'Gravity': 40, 'Roman': 40, 'Equation': 40}) -> a11_treatment.jsonl
+SELF-CHECK OK
+=== [2/6] 基线评测(未治疗; 应复现 A10 Qwen3-0.6B 数字) ===
+[2026-12-21 14:08:25,105] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+/root/work/pydeps/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[a11-eval a11_base] thinking=False done (115s)
+[a11-eval a11_base] thinking=True done (682s)
+{
+ "a11_base|off|Equation": {
+  "n": 20,
+  "correct": 3,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 17,
+  "wrong_answer": 0,
+  "acc": 0.15,
+  "mean_out_tokens": 124.2
+ },
+ "a11_base|off|Roman": {
+  "n": 20,
+  "correct": 3,
+  "loop": 3,
+  "truncated": 0,
+  "format_violation": 5,
+  "wrong_answer": 9,
+  "acc": 0.15,
+  "mean_out_tokens": 99.8
+ },
+ "a11_base|off|Gravity": {
+  "n": 20,
+  "correct": 10,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 10,
+  "wrong_answer": 0,
+  "acc": 0.5,
+  "mean_out_tokens": 125.2
+ },
+ "a11_base|on|Equation": {
+  "n": 20,
+  "correct": 20,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 0,
+  "acc": 1.0,
+  "mean_out_tokens": 612.1
+ },
+ "a11_base|on|Roman": {
+  "n": 20,
+  "correct": 9,
+  "loop": 0,
+  "truncated": 3,
+  "format_violation": 1,
+  "wrong_answer": 7,
+  "acc": 0.45,
+  "mean_out_tokens": 551.5
+ },
+ "a11_base|on|Gravity": {
+  "n": 20,
+  "correct": 19,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 1,
+  "acc": 0.95,
+  "mean_out_tokens": 555.2
+ }
+}
+A11-EVAL-DONE a11_base thinking-off correct=0/60
+SAVED /root/work/results_a11/a11_a11_base.jsonl /root/work/results_a11/a11_a11_base_summary.json
+=== [3/6] SFT 治疗(格式正确的简洁解答, LoRA r8) ===
+[2026-12-21 14:20:13,310] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[a11] loaded 120 treatment examples
+[a11] trainable=2293760 (0.383%) / total=598343680
+[a11] step 10/45 loss=0.8489 elapsed=22s
+[a11] step 20/45 loss=0.1639 elapsed=43s
+[a11] step 30/45 loss=0.0316 elapsed=64s
+[a11] step 40/45 loss=0.0180 elapsed=85s
+[a11_sft] DONE steps=45 loss_first10=2.8417 loss_last10=0.0020 peak=3.90GB train_s=95.1
+A11-SFT-DONE a11_sft
+=== [4/6] SFT 治疗后评测(A10 60 探针) ===
+[2026-12-21 14:22:19,195] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[a11-eval] loaded adapter: /root/work/results_a11/a11_sft_adapter
+/root/work/pydeps/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[a11-eval a11_sft] thinking=False done (31s)
+[a11-eval a11_sft] thinking=True done (442s)
+{
+ "a11_sft|off|Equation": {
+  "n": 20,
+  "correct": 17,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 3,
+  "acc": 0.85,
+  "mean_out_tokens": 44.5
+ },
+ "a11_sft|off|Roman": {
+  "n": 20,
+  "correct": 9,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 11,
+  "acc": 0.45,
+  "mean_out_tokens": 30.5
+ },
+ "a11_sft|off|Gravity": {
+  "n": 20,
+  "correct": 16,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 4,
+  "acc": 0.8,
+  "mean_out_tokens": 31.2
+ },
+ "a11_sft|on|Equation": {
+  "n": 20,
+  "correct": 18,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 2,
+  "acc": 0.9,
+  "mean_out_tokens": 432.6
+ },
+ "a11_sft|on|Roman": {
+  "n": 20,
+  "correct": 10,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 10,
+  "acc": 0.5,
+  "mean_out_tokens": 165.2
+ },
+ "a11_sft|on|Gravity": {
+  "n": 20,
+  "correct": 16,
+  "loop": 1,
+  "truncated": 1,
+  "format_violation": 0,
+  "wrong_answer": 2,
+  "acc": 0.8,
+  "mean_out_tokens": 302.4
+ }
+}
+A11-EVAL-DONE a11_sft thinking-off correct=0/60
+SAVED /root/work/results_a11/a11_a11_sft.jsonl /root/work/results_a11/a11_a11_sft_summary.json
+=== [5/6] GRPO 治疗(格式感知奖励, G=4, KL=0) ===
+[2026-12-21 14:30:07,447] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[a11_grpo] trainable=2.29M load=1s batch=8 G=4 iters=8 kl=0
+/root/miniconda3/envs/cm-model/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+[a11_grpo] it0 reward=0.000 kl=0.0006 len=100 elapsed=28s peak=9.8GB
+[a11_grpo] it1 reward=0.000 kl=0.0006 len=86 elapsed=51s peak=9.8GB
+[a11_grpo] it2 reward=0.000 kl=0.0005 len=108 elapsed=76s peak=10.3GB
+[a11_grpo] it3 reward=0.000 kl=0.0004 len=101 elapsed=100s peak=10.4GB
+[a11_grpo] it4 reward=0.000 kl=0.0006 len=95 elapsed=126s peak=10.4GB
+[a11_grpo] it5 reward=0.000 kl=0.0004 len=103 elapsed=151s peak=10.4GB
+[a11_grpo] it6 reward=0.000 kl=0.0005 len=94 elapsed=176s peak=10.4GB
+[a11_grpo] it7 reward=0.000 kl=0.0005 len=93 elapsed=201s peak=10.4GB
+/root/work/pydeps/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[a11_grpo] EVAL heldout greedy acc=0.000 (0/24)
+[a11_grpo] DONE eval_acc=0.0 reward0=0.0 rewardN=0.0 peak=10.38GB train_s=200.8
+A11-GRPO-DONE a11_grpo
+=== [6/6] GRPO 治疗后评测(A10 60 探针) ===
+[2026-12-21 14:37:30,672] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[a11-eval] loaded adapter: /root/work/results_a11/a11_grpo_adapter
+/root/work/pydeps/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/root/work/pydeps/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[a11-eval a11_grpo] thinking=False done (155s)
+[a11-eval a11_grpo] thinking=True done (906s)
+{
+ "a11_grpo|off|Equation": {
+  "n": 20,
+  "correct": 3,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 17,
+  "wrong_answer": 0,
+  "acc": 0.15,
+  "mean_out_tokens": 124.2
+ },
+ "a11_grpo|off|Roman": {
+  "n": 20,
+  "correct": 3,
+  "loop": 3,
+  "truncated": 0,
+  "format_violation": 5,
+  "wrong_answer": 9,
+  "acc": 0.15,
+  "mean_out_tokens": 99.8
+ },
+ "a11_grpo|off|Gravity": {
+  "n": 20,
+  "correct": 10,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 10,
+  "wrong_answer": 0,
+  "acc": 0.5,
+  "mean_out_tokens": 125.2
+ },
+ "a11_grpo|on|Equation": {
+  "n": 20,
+  "correct": 20,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 0,
+  "acc": 1.0,
+  "mean_out_tokens": 612.1
+ },
+ "a11_grpo|on|Roman": {
+  "n": 20,
+  "correct": 9,
+  "loop": 0,
+  "truncated": 3,
+  "format_violation": 1,
+  "wrong_answer": 7,
+  "acc": 0.45,
+  "mean_out_tokens": 551.5
+ },
+ "a11_grpo|on|Gravity": {
+  "n": 20,
+  "correct": 19,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 1,
+  "acc": 0.95,
+  "mean_out_tokens": 555.2
+ }
+}
+A11-EVAL-DONE a11_grpo thinking-off correct=0/60
+SAVED /root/work/results_a11/a11_a11_grpo.jsonl /root/work/results_a11/a11_a11_grpo_summary.json
+A11-SWEEP-ALL-DONE

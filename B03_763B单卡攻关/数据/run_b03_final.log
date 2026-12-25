@@ -1,0 +1,15 @@
++ mkdir -p results/b03
++ '[' '!' -f /root/work/models/DSv41/converted/ALL.done ']'
+++ date
+++ wc -l
+++ ls /root/work/models/DSv41/converted/model-00001-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00002-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00003-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00004-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00005-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00006-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00007-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00008-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00009-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00010-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00011-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00012-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00013-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00014-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00015-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00016-of-00048.conv.safetensors
++ echo 'Sat Dec 19 14:58:52 UTC 2026 waiting for conversion... 16/48'
+Sat Dec 19 14:58:52 UTC 2026 waiting for conversion... 16/48
++ sleep 60
++ '[' '!' -f /root/work/models/DSv41/converted/ALL.done ']'
+++ date
+++ wc -l
+++ ls /root/work/models/DSv41/converted/model-00001-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00002-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00003-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00004-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00005-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00006-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00007-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00008-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00009-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00010-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00011-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00012-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00013-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00014-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00015-of-00048.conv.safetensors /root/work/models/DSv41/converted/model-00016-of-00048.conv.safetensors
++ echo 'Sat Dec 19 14:59:52 UTC 2026 waiting for conversion... 16/48'
+Sat Dec 19 14:59:52 UTC 2026 waiting for conversion... 16/48
++ sleep 60

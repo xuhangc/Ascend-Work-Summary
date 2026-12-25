@@ -1,0 +1,2 @@
+== peak HBM for b07_tp1 (source: /root/work/results_serving/b07_tp1_hbm.csv) ==
+peak_used_mb=1000 device=0 at=2026-12-24T14:08:22Z

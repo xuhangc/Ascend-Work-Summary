@@ -1,0 +1,51 @@
+=== B01 NPU start Thu Dec 24 15:13:26 UTC 2026 ===
+[env] device=npu:0 dtype=torch.bfloat16 torch=2.5.1 cpu={'machine': 'aarch64', 'processor': 'aarch64', 'python': '3.11.10', 'CPU implementer': '0x48'}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 349/426 [00:00<00:00, 3487.90it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 3952.28it/s]
+[transformers] [1mQwen3_5TextModel LOAD REPORT[0m from: /root/work/models/Qwen3.5-9B
+Key                                                | Status     |  | 
+---------------------------------------------------+------------+--+-
+model.visual.blocks.{0...26}.attn.proj.bias        | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.qkv.weight       | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.proj.weight      | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc2.bias   | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm1.weight          | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc1.weight | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm2.weight          | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm1.bias            | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc1.bias   | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.mlp.linear_fc2.weight | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.norm2.bias            | UNEXPECTED |  | 
+model.visual.blocks.{0...26}.attn.qkv.bias         | UNEXPECTED |  | 
+model.visual.patch_embed.proj.bias                 | UNEXPECTED |  | 
+model.visual.pos_embed.weight                      | UNEXPECTED |  | 
+model.visual.patch_embed.proj.weight               | UNEXPECTED |  | 
+lm_head.weight                                     | UNEXPECTED |  | 
+model.visual.merger.linear_fc1.weight              | UNEXPECTED |  | 
+model.visual.merger.linear_fc2.weight              | UNEXPECTED |  | 
+model.visual.merger.linear_fc2.bias                | UNEXPECTED |  | 
+model.visual.merger.linear_fc1.bias                | UNEXPECTED |  | 
+model.visual.merger.norm.bias                      | UNEXPECTED |  | 
+model.visual.merger.norm.weight                    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[lm_head] 从 model.safetensors-00001-of-00004.safetensors:lm_head.weight 载入 shape=(248320, 4096)
+[load] layers=32 vocab=248320 params=7,936,684,544 load_s=30.7
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[bench] prefill=64tok TTFT=0.232s (275.54tok/s) TPOT=122.26ms decode=8.18tok/s peak=20.09GB gen='在2024年，华为'
+[bench] prefill=256tok TTFT=0.751s (340.86tok/s) TPOT=98.1ms decode=10.19tok/s peak=20.19GB gen='是计算机科学的一个分支，致力于创建能够'
+[bench] prefill=512tok TTFT=1.457s (351.34tok/s) TPOT=90.67ms decode=11.03tok/s peak=20.31GB gen='是计算机科学的一个分支，致力于创建能够'
+[save] -> /root/work/results_b01/b01_qwen35_9b.json
+
+=== B01 汇总 (Qwen3.5-9B 单卡昇腾) ===
+ prefill_tok   TTFT(s)  TTFT tok/s  TPOT(ms)  decode tok/s  peak(GB)
+          64     0.232       275.5    122.26          8.18     20.09
+         256     0.751       340.9     98.10         10.19     20.19
+         512     1.457       351.3     90.67         11.03     20.31
+B01-DONE
+B01-EXIT=0
+Thu Dec 24 15:14:35 UTC 2026
+B01-DONE Thu Dec 24 15:14:35 UTC 2026

@@ -1,0 +1,32 @@
+B02 index 统计摘要（服务器实测，2026-12-24，脚本见 ../代码/analyze_index.py、analyze_headers.py）
+======================================================================
+来源：/root/work/models/Qwen4-35B-A3B/model.safetensors.index.json + 33 个分片 safetensors header（纯 Python struct 解析，未加载权重、未碰 NPU）
+
+完整性
+- index weight_map 张量数：1466；分片数：33（model-00001 ~ model-00033，全部在盘，missing=[]）
+- index metadata total_size：113646523896 bytes
+- 33 分片 header 求和（参数数 × dtype 字节）：113646523896 bytes（与 metadata 完全一致）
+- 磁盘实际占用：113646722552 bytes（差 198656 = 各分片 8 字节长度头 + JSON header）
+- ModelScope API (Qwen/Qwen4-35B-A3B) model_size：56823261843，与 header 参数求和完全一致
+
+参数量 / dtype
+- 总参数：56,823,261,843（56.82B）；dtype：BF16 1463 个，I64 3 个（PLE 的 layer_multipliers / ngram_heads_offsets / ngram_heads_vocab_sizes）
+- 路由专家融合张量（.mlp.experts.，含 MTP 层）：33,017,561,088（33.02B）
+- N-gram 嵌入（layer 1 PLE，128 个 shard）：20,480,458,752（20.48B，36.0%）
+- embed_tokens + lm_head：1,017,118,720
+- 线性注意力（linear_attn）：1,011,553,920
+- 全注意力（self_attn）：314,319,104
+- 视觉塔（model.visual）：446,571,248
+- MTP：858,624,768
+- 共享专家：129,058,816
+- PLE 非 ngram 部分：21,028,899
+
+结构（张量名前缀计数）
+- 语言层 40（layers.0..39）；视觉块 27（model.visual.blocks.0..26，每块 12 张量）+ merger/patch_embed/pos_embed
+- 每语言层：attn_hyper_connection ×4 + mlp_hyper_connection ×4（超连接 hc_count=4，特征维 8192=4×2048）
+- 30 层 linear_attn（Gated DeltaNet 风格：in_proj_qkv [8192,2048]、in_proj_z [4096,2048]、conv1d [8192,1,4]、A_log/dt_bias [32]、out_proj [2048,4096]）
+- 10 层 self_attn（每 4 层一层，layers.3/7/.../39）：q_proj [8192,2048]、k/v_proj [512,2048]、o_proj [2048,4096] + indexer（index_qk_proj [640,2048]、q/k_layernorm [128]）
+- 专家为融合 3D 张量：gate_up_proj [256,1024,2048]、down_proj [256,2048,512]（256 专家、每专家中间维 512，gate_up 融合 gate+up）
+- PLE/ngram 仅出现在 layers.1（161 张量：128 个 ngram shard [1250028,128] + ple conv/key_proj/value_proj/norms）；config ple_layer_ids=[2] 与实际张量层号 1 不一致（以张量为准）
+- MTP：mtp.layers.0（full_attention 结构）+ mtp.fc_embedding/fc_hidden [2048,2048] + hyper_connection_mixer
+- 无逐专家张量、无独立 engram 哈希表（区别于 B03 DeepSeek-V4.1 的 engram）；N-gram 嵌入即 PLE 表

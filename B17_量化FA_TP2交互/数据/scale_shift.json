@@ -1,0 +1,68 @@
+[
+  {
+    "name": "model.layers.0.mlp.down_proj.weight",
+    "shape": [
+      4096,
+      12288
+    ],
+    "scale_ratio_min": 0.33640554547309875,
+    "scale_ratio_mean": 0.9530618786811829,
+    "n_rows_shrunk": 4028,
+    "n_rows": 4096
+  },
+  {
+    "name": "model.layers.0.self_attn.o_proj.weight",
+    "shape": [
+      4096,
+      4096
+    ],
+    "scale_ratio_min": 0.3172514736652374,
+    "scale_ratio_mean": 0.938450813293457,
+    "n_rows_shrunk": 4035,
+    "n_rows": 4096
+  },
+  {
+    "name": "model.layers.17.mlp.down_proj.weight",
+    "shape": [
+      4096,
+      12288
+    ],
+    "scale_ratio_min": 0.2906504273414612,
+    "scale_ratio_mean": 0.9471725225448608,
+    "n_rows_shrunk": 4021,
+    "n_rows": 4096
+  },
+  {
+    "name": "model.layers.17.self_attn.o_proj.weight",
+    "shape": [
+      4096,
+      4096
+    ],
+    "scale_ratio_min": 0.09655171632766724,
+    "scale_ratio_mean": 0.9369875192642212,
+    "n_rows_shrunk": 4047,
+    "n_rows": 4096
+  },
+  {
+    "name": "model.layers.35.mlp.down_proj.weight",
+    "shape": [
+      4096,
+      12288
+    ],
+    "scale_ratio_min": 0.23320896923542023,
+    "scale_ratio_mean": 0.9433789253234863,
+    "n_rows_shrunk": 4025,
+    "n_rows": 4096
+  },
+  {
+    "name": "model.layers.35.self_attn.o_proj.weight",
+    "shape": [
+      4096,
+      4096
+    ],
+    "scale_ratio_min": 0.2053571343421936,
+    "scale_ratio_mean": 0.9131354093551636,
+    "n_rows_shrunk": 4061,
+    "n_rows": 4096
+  }
+]

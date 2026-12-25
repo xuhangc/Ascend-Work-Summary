@@ -1,0 +1,11 @@
+B04 TTFT 归因方法学 (待实测, 非结论)
+====================================
+API 层 (OpenAI 兼容 /v1/chat/completions) 不提供视觉编码分段计时,
+无法直接拆出「视觉编码 / 语言 prefill / 解码」三段耗时。
+本实验的归因口径:
+  1) 视觉塔 + 额外 prefill 近似 = 图像请求 TTFT - 纯文本请求 TTFT
+     (要求 prompt_tokens 量级可比: 图像侧取 bench JSON 的 vision_tokens +
+      提问 token 数, 纯文本侧取 text2000 的 prompt_tokens, 报告中并列实测值)。
+  2) 解码段 = TPOT (相邻输出 token 间隔均值, bench JSON 已分位统计)。
+  3) 结论须结合 serve 日志 (视觉塔加载/引擎配置) 与 HBM 采样复核;
+     任何"视觉编码占 X%"表述在实测前均为待验证假设, 不得编造。

@@ -1,0 +1,26 @@
+{
+  "w8a8_tp2": {
+    "mean_token_agreement": 0.4242,
+    "mean_first_divergence": 27.1,
+    "median_tpot_ms": 65.05,
+    "median_ttft_ms": 70.6
+  },
+  "bf16_tp1": {
+    "mean_token_agreement": 1.0,
+    "mean_first_divergence": 64.0,
+    "median_tpot_ms": 40.24,
+    "median_ttft_ms": 45.1
+  },
+  "bf16_tp2": {
+    "mean_token_agreement": 0.9094,
+    "mean_first_divergence": 58.2,
+    "median_tpot_ms": 56.1,
+    "median_ttft_ms": 61.7
+  },
+  "w8a8_tp1": {
+    "mean_token_agreement": 0.3398,
+    "mean_first_divergence": 21.8,
+    "median_tpot_ms": 53.7,
+    "median_ttft_ms": 61.0
+  }
+}

@@ -1,0 +1,94 @@
+== b04_tp1 TP=1 serve attempt failed rc=2 at Thu Dec 24 18:16:18 UTC 2026 ==
+config: ASCEND_RT_VISIBLE_DEVICES=0, --max-model-len 4096, --gpu-memory-utilization 0.95
+-- error / memory lines from b04_tp1_serve.log --
+ERROR 12-24 18:16:07 [engine.py:458]     return initialize_model(vllm_config=vllm_config, prefix=prefix)
+ERROR 12-24 18:16:07 [engine.py:458]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 62, in initialize_model
+ERROR 12-24 18:16:07 [engine.py:458]     return model_class(vllm_config=vllm_config, prefix=prefix)
+ERROR 12-24 18:16:07 [engine.py:458]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/models/qwen2.py", line 322, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     self.model = CustomQwen2Model(vllm_config=vllm_config,
+ERROR 12-24 18:16:07 [engine.py:458]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 152, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/models/qwen2.py", line 229, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     super().__init__(vllm_config=vllm_config,
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 152, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/qwen2.py", line 316, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     self.start_layer, self.end_layer, self.layers = make_layers(
+ERROR 12-24 18:16:07 [engine.py:458]                                                     ^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/utils.py", line 626, in make_layers
+ERROR 12-24 18:16:07 [engine.py:458]     [PPMissingLayer() for _ in range(start_layer)] + [
+ERROR 12-24 18:16:07 [engine.py:458]                                                      ^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/utils.py", line 627, in <listcomp>
+ERROR 12-24 18:16:07 [engine.py:458]     maybe_offload_to_cpu(layer_fn(prefix=f"{prefix}.{idx}"))
+ERROR 12-24 18:16:07 [engine.py:458]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/qwen2.py", line 318, in <lambda>
+ERROR 12-24 18:16:07 [engine.py:458]     lambda prefix: decoder_layer_type(config=config,
+ERROR 12-24 18:16:07 [engine.py:458]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/models/qwen2.py", line 147, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     self.mlp = Qwen2MLP(
+ERROR 12-24 18:16:07 [engine.py:458]                ^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/models/qwen2.py", line 78, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     self.down_proj = RowParallelLinear(
+ERROR 12-24 18:16:07 [engine.py:458]                      ^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/layers/linear.py", line 1200, in __init__
+ERROR 12-24 18:16:07 [engine.py:458]     self.quant_method.create_weights(
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/layers/linear.py", line 190, in create_weights
+ERROR 12-24 18:16:07 [engine.py:458]     weight = Parameter(torch.empty(sum(output_partition_sizes),
+ERROR 12-24 18:16:07 [engine.py:458]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458]   File "/root/work/venv_vllm/lib/python3.11/site-packages/torch/utils/_device.py", line 106, in __torch_function__
+ERROR 12-24 18:16:07 [engine.py:458]     return func(*args, **kwargs)
+ERROR 12-24 18:16:07 [engine.py:458]            ^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-24 18:16:07 [engine.py:458] RuntimeError: NPU out of memory. Tried to allocate 272.00 MiB (NPU 0; 60.96 GiB total capacity; 59.81 GiB already allocated; 59.81 GiB current active; 11.84 MiB free; 60.50 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+Traceback (most recent call last):
+    self.collective_rpc("load_model")
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/worker/worker.py", line 240, in load_model
+    self.model_runner.load_model()
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm_ascend/worker/model_runner.py", line 997, in load_model
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/__init__.py", line 59, in get_model
+    return loader.load_model(vllm_config=vllm_config,
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 38, in load_model
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 62, in initialize_model
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 62, in initialize_model
+    maybe_offload_to_cpu(layer_fn(prefix=f"{prefix}.{idx}"))
+    self.quant_method.create_weights(
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/model_executor/layers/linear.py", line 190, in create_weights
+    weight = Parameter(torch.empty(sum(output_partition_sizes),
+RuntimeError: NPU out of memory. Tried to allocate 272.00 MiB (NPU 0; 60.96 GiB total capacity; 59.81 GiB already allocated; 59.81 GiB current active; 11.84 MiB free; 60.50 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+Traceback (most recent call last):
+    raise RuntimeError(
+RuntimeError: Engine process failed to start. See stack trace for the root cause.
+[ERROR] 2026-12-24-18:16:14 (PID:140, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+-- last 30 log lines --
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1387, in <module>
+    uvloop.run(run_server(args))
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/uvloop/__init__.py", line 89, in run
+    return runner.run(wrapper())
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.10/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1514, in uvloop.loop.Loop.run_until_complete
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1323, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 1343, in run_server_worker
+    async with build_async_engine_client(args, client_config) as engine_client:
+  File "/usr/local/python3.11.10/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 155, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/local/python3.11.10/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/venv_vllm/lib/python3.11/site-packages/vllm/entrypoints/openai/api_server.py", line 288, in build_async_engine_client_from_engine_args
+    raise RuntimeError(
+RuntimeError: Engine process failed to start. See stack trace for the root cause.
+[ERROR] 2026-12-24-18:16:14 (PID:140, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

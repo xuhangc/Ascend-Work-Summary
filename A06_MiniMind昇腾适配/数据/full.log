@@ -1,0 +1,44 @@
+=== versions ===
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.2                   Version: 25.5.2                                               |
++---------------------------+---------------+----------------------------------------------------+
+torch 2.4.0 | torch_npu 2.4.0.post2 | transformers 4.51.3 | datasets 2.15.0
+=== subset 4096 ===
+4096 /root/work/minimind_data/pretrain_subset4k.jsonl
+########## RUN 1: single-card ##########
+SINGLE-EXIT=0 WALL=58s
+Epoch:[1/1](350/512), loss: 6.9724, logits_loss: 6.9724, aux_loss: 0.0000, lr: 0.00015230, epoch_time: 0.0min
+Epoch:[1/1](400/512), loss: 7.0395, logits_loss: 7.0395, aux_loss: 0.0000, lr: 0.00010107, epoch_time: 0.0min
+Epoch:[1/1](450/512), loss: 6.8730, logits_loss: 6.8730, aux_loss: 0.0000, lr: 0.00006609, epoch_time: 0.0min
+Epoch:[1/1](500/512), loss: 6.7902, logits_loss: 6.7902, aux_loss: 0.0000, lr: 0.00005061, epoch_time: 0.0min
+Epoch:[1/1](511/512), loss: 6.9188, logits_loss: 6.9188, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min
+########## RUN 2: DDP 2-card ##########
+DDP-EXIT=0 WALL=53s
+Epoch:[1/1](100/256), loss: 7.4017, logits_loss: 7.4017, aux_loss: 0.0000, lr: 0.00035080, epoch_time: 0.0min
+Epoch:[1/1](150/256), loss: 7.3591, logits_loss: 7.3591, aux_loss: 0.0000, lr: 0.00021499, epoch_time: 0.0min
+Epoch:[1/1](200/256), loss: 7.3351, logits_loss: 7.3351, aux_loss: 0.0000, lr: 0.00010107, epoch_time: 0.0min
+Epoch:[1/1](250/256), loss: 7.1703, logits_loss: 7.1703, aux_loss: 0.0000, lr: 0.00005061, epoch_time: 0.0min
+Epoch:[1/1](255/256), loss: 7.2835, logits_loss: 7.2835, aux_loss: 0.0000, lr: 0.00005002, epoch_time: 0.0min
+########## RUN 3: sampler overlap verify ##########
+VERIFY-EXIT=0
+{
+  "dataset_len": 4096,
+  "rank0_first_batch_indices": [
+    2732,
+    3111,
+    155,
+    2423,
+    2441,
+    2475,
+    2724,
+    3456
+  ],
+  "rank1_first_batch_indices": [
+    1810,
+    2738,
+    2864,
+    2918,
+    3201,
+    3147,
+    4072,
+=== A06-FULL-DONE ===

@@ -1,0 +1,19 @@
+W1222 05:30:57.681000 281473544138784 torch/distributed/run.py:779] 
+W1222 05:30:57.681000 281473544138784 torch/distributed/run.py:779] *****************************************
+W1222 05:30:57.681000 281473544138784 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 05:30:57.681000 281473544138784 torch/distributed/run.py:779] *****************************************
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.36it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.35it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.56it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.54it/s]
+[fsdp1_2card] model loaded: 4.438B params, peak_after_load=8.95GB, load_s=10.7, tf=4.57.6
+[fsdp1_2card] FSDP1 wrap done, setup_s=0.7
+[fsdp1_2card] eval_loss_before(heldout12)=19.4001
+[fsdp1_2card] step 0 loss=18.6736 t=3.302s peak=26.32GB
+[fsdp1_2card] step 10 loss=6.5758 t=1.288s peak=26.34GB
+[fsdp1_2card] step 20 loss=4.5152 t=1.26s peak=26.34GB
+[fsdp1_2card] step 30 loss=2.5099 t=1.267s peak=26.34GB
+[fsdp1_2card] step 40 loss=0.8043 t=1.257s peak=26.34GB
+[fsdp1_2card] step 50 loss=0.1793 t=1.261s peak=26.34GB
+[fsdp1_2card] step 60 loss=0.0823 t=1.258s peak=26.34GB
+[fsdp1_2card] step 70 loss=0.0616 t=1.267s peak=26.34GB
+[fsdp1_2card] step 79 loss=0.0542 t=1.27s peak=26.34GB
+[fsdp1_2card] DONE peak=26.34GB step=1.294s eval 19.4001->0.0624 oom=False -> /root/work/results_a14/a14_fsdp1_2card.json

@@ -1,0 +1,66 @@
+{
+  "task": "B03 单卡昇腾 910B2 部署 763B 级 MoE 模型（DeepSeek-V4.1-1216）的量化与 offload 方案及关键算子实现",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "hardware": "1x Ascend 910B2 64GB HBM, Kunpeng CPU, CANN 8.0.RC3, cgroup RAM 320GB, RoCE seq read 1.8GB/s",
+  "quantization_offload": {
+    "resident_hbm_gb": "<22",
+    "resident_ram_gb": 35,
+    "mmap_sparse_gb": 740,
+    "expert_int8_group": 128,
+    "expert_requant_rel": 0.0046,
+    "engram_precision": "fp8 original (196GB, no conversion)",
+    "converted_shards": "48/48",
+    "v1_ram_resident_oom": "Memory cgroup out of memory: Killed process ... anon-rss:335346280kB",
+    "v2_mmap_200_experts_maxrss_delta_mb": 0
+  },
+  "operator_gaps": [
+    {"id": 1, "name": "MoE grouped matmul", "official": "TileLang fused MoE", "replacement": "moe_ops_test.py: gating + grouped_matmul x3 + SwiGLU + index_add_", "key": true},
+    {"id": 2, "name": "Streaming int8 quant matmul + mmap offload", "official": "none (no offload path)", "replacement": "stream_demo.py:29 StreamingLinear + run_dsv41.py:65-93", "key": true},
+    {"id": 3, "name": "Sparse attention (window+compressed KV+indexer+attn_sink)", "official": "TileLang sparse_attn", "replacement": "dsv41_ops.py:24 sparse_attn", "key": false},
+    {"id": 4, "name": "Hyper-Connections Sinkhorn", "official": "TileLang hc_split_sinkhorn", "replacement": "dsv41_ops.py:52 hc_split_sinkhorn", "key": false},
+    {"id": 5, "name": "YaRN RoPE", "official": "TileLang rotary", "replacement": "dsv41_ops.py:83,103", "key": false},
+    {"id": 6, "name": "FP8/FP4/E8M0 decode + int8 requant", "official": "TileLang quant kernels", "replacement": "dsv41_quant.py:24-98", "key": false}
+  ],
+  "key_op_1_moe_grouped_matmul": {
+    "file": "moe_ops_test.py",
+    "gate_index_match": 1.0,
+    "chain_vs_naive_max_diff": 0.0009,
+    "chain_vs_naive_rel": 0.0068,
+    "fused_ms": 0.43,
+    "naive_ms": 193.7,
+    "speedup": 454,
+    "large_probe_shape": "T=1024,K=6,E=64,H=5120,I=2304",
+    "large_probe_ms": 3.93,
+    "effective_tflops": 110,
+    "gotcha": "group_list must be cumulative end offsets, length==E, incremental; split_item=3"
+  },
+  "key_op_2_streaming_linear": {
+    "files": "stream_demo.py:29-79; run_dsv41.py:65-93",
+    "small_stream_rel": 0.0206,
+    "small_stream_decode_rel": 0.00067,
+    "proxy_8b_steady_hbm_gb": 2.43,
+    "proxy_8b_ttft_s": 1.8,
+    "proxy_8b_tpot_ms": 373.1,
+    "proxy_8b_offloaded_params_b": 6.95,
+    "mmap_read_200_experts_maxrss_delta_mb": 0
+  },
+  "forward_equivalence": {
+    "cpu_prefill_max_diff": 5.2284e-06,
+    "cpu_decode_step1": 0.0,
+    "cpu_decode_step2": 0.0,
+    "npu_vs_cpu_prefill": 3.4e-4,
+    "npu_vs_cpu_decode": "4.2e-4 / 3.7e-4"
+  },
+  "performance": {
+    "prompt": "你好，请介绍一下你自己。",
+    "prompt_tokens": 10,
+    "prefill_s": 45.1,
+    "tpot_ms": 9010.0,
+    "generated_tokens": 32,
+    "active_experts_gb_per_token": 8.5,
+    "roce_seq_bandwidth_gbps": 1.8,
+    "bandwidth_lower_bound_s_per_token": 4.7,
+    "effective_read_bandwidth_gbps": 0.94,
+    "text": "你好呀！很高兴认识你！👋\n\n我是**DeepSeek**，由深度求索公司创造的AI助手。让我给你介绍一下我的“特长"
+  }
+}

@@ -1,0 +1,7 @@
+=== differential test: mine=npu:0 ref=cpu ===
+prefill logits max|diff| = 6.7055e-08
+decode  step1  max|diff| = 7.8231e-08
+decode  step2  max|diff| = 6.7055e-08
+RESULT: PASS
+
+OVERALL: PASS

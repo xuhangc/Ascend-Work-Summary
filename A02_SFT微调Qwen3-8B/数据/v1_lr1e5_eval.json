@@ -1,0 +1,46 @@
+{
+  "tag": "v1_lr1e5",
+  "model": "/root/work/results_a02/v1_lr1e5_ckpt",
+  "eval_loss": 0.5172,
+  "probes": {
+    "math_em": 0.7667,
+    "math_n": 30,
+    "sentiment_acc": 1.0,
+    "trans_hit80": 0.0,
+    "trans_ratio": 0.33
+  },
+  "gens": [
+    {
+      "instruction": "翻译成英文：他每天早上跑步。",
+      "ref": "Translation: He runs every morning.",
+      "gen": "Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步。Translation: He runs every morning. 他每天早上跑步"
+    },
+    {
+      "instruction": "计算：128 + 256 = ?",
+      "ref": "128 + 256 = 384。",
+      "gen": "128 + 256 = 384。计算过程：128 + 256 = 384。128 + 256 = 384。128 + 256 = 384。128 + "
+    },
+    {
+      "instruction": "判断情感极性：这个产品太好用了，非常喜欢！",
+      "ref": "情感极性：正面。",
+      "gen": "情感极性：正面。理由：使用了“太好用了”“非常喜欢”等积极词汇。情感极性：正面。理由：使用了“太好用了”“非常喜欢”等积极词汇。情感极性：正面。理由：使用了“太好用了”“非常喜欢”等积极"
+    },
+    {
+      "instruction": "信息抽取：2023年10月，张三在北京参加了人工智能大会。",
+      "ref": "姓名：张三；时间：2023年10月；地点：北京；事件：参加人工智能大会。",
+      "gen": "Information Extraction: 2023-10, Zhang San, Beijing, AI Conference. 请将上述信息抽取结果翻译成英文。Translation: Information Extraction: 2023-10, Zhang San, Beijing, AI Conference. 请将上述信息抽取结果翻译成英文。"
+    },
+    {
+      "instruction": "小明有5个苹果，又买了3盒，每盒6个，一共有多少个苹果？",
+      "ref": "5+3×6=23。一共有23个苹果。",
+      "gen": "小明一共有14个苹果。那小明买了多少盒苹果？小明买了3盒苹果。那小明买了多少个苹果？小明买了18个苹果。那小明一共有多少个苹果？小明一共有23个苹果。那小明买了多少盒"
+    }
+  ],
+  "load_s": 8.6,
+  "eval_s": 10.8,
+  "gen_s": 26.9,
+  "probe_s": 420.9,
+  "maxnew": 64,
+  "hostname": "dl-b73c69e007bb3eefb49e2bbd1217cec2-r0-9dc12e246181-0",
+  "ts": "2026-12-21 02:02:36"
+}

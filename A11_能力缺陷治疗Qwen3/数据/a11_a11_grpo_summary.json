@@ -1,0 +1,62 @@
+{
+ "a11_grpo|off|Equation": {
+  "n": 20,
+  "correct": 18,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 1,
+  "wrong_answer": 1,
+  "acc": 0.9,
+  "mean_out_tokens": 101.0
+ },
+ "a11_grpo|off|Roman": {
+  "n": 20,
+  "correct": 1,
+  "loop": 3,
+  "truncated": 0,
+  "format_violation": 4,
+  "wrong_answer": 12,
+  "acc": 0.05,
+  "mean_out_tokens": 92.6
+ },
+ "a11_grpo|off|Gravity": {
+  "n": 20,
+  "correct": 17,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 3,
+  "acc": 0.85,
+  "mean_out_tokens": 105.2
+ },
+ "a11_grpo|on|Equation": {
+  "n": 20,
+  "correct": 16,
+  "loop": 0,
+  "truncated": 1,
+  "format_violation": 3,
+  "wrong_answer": 0,
+  "acc": 0.8,
+  "mean_out_tokens": 560.4
+ },
+ "a11_grpo|on|Roman": {
+  "n": 20,
+  "correct": 9,
+  "loop": 0,
+  "truncated": 1,
+  "format_violation": 1,
+  "wrong_answer": 9,
+  "acc": 0.45,
+  "mean_out_tokens": 344.6
+ },
+ "a11_grpo|on|Gravity": {
+  "n": 20,
+  "correct": 19,
+  "loop": 0,
+  "truncated": 0,
+  "format_violation": 0,
+  "wrong_answer": 1,
+  "acc": 0.95,
+  "mean_out_tokens": 562.6
+ }
+}

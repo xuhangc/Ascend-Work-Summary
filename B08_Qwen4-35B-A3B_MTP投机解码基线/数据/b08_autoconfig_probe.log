@@ -1,0 +1,28 @@
+B08 AutoConfig 探测 — 2026-12-24 21:39:11 CST（SSH ascend-huanxin，第 1 次尝试即成功）
+命令：TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/root/work/pydeps5 python3 -c "from transformers import AutoConfig; AutoConfig.from_pretrained('/root/work/models/Qwen4-35B-A3B')"
+纯 CPU 只读，未 source /root/work/env.sh，未用 NPU，未安装/修改任何包。
+（TORCH_DEVICE_BACKEND_AUTOLOAD=0 与 B02 §3.1 相同：避免 torch_npu 后端 autoload 抢先报错，干净暴露架构解析失败。）
+
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.1.0
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/root/work/pydeps5/transformers/models/auto/configuration_auto.py", line 428, in from_pretrained
+    config_class = CONFIG_MAPPING[config_dict["model_type"]]
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/pydeps5/transformers/models/auto/configuration_auto.py", line 107, in __getitem__
+    raise KeyError(key)
+KeyError: 'qwen4_moe'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/root/work/pydeps5/transformers/models/auto/configuration_auto.py", line 430, in from_pretrained
+    raise ValueError(
+ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`
+transformers 5.20.2
+exit_code=1
+attempt 1 ssh transport ok

@@ -1,0 +1,11 @@
+{
+  "sft": "数据/sft.jsonl",
+  "sft_n": 1200,
+  "dpo": "数据/dpo.jsonl",
+  "dpo_n": 800,
+  "bench": "数据/bench.jsonl",
+  "bench_n": 600,
+  "bench_visible_n": 360,
+  "bench_heldout_n": 240,
+  "seed": 42
+}
